@@ -1,0 +1,667 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MindCare - Cognitive Games</title>
+
+<style>
+  [hidden] {
+  display: none !important;
+  }
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #eef5f1;
+  color: #24352f;
+  text-align: center;
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+header {
+  background: #236b59;
+  color: white;
+  padding: 22px 12px;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 34px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  color: #ffffff;
+}
+
+header p {
+  font-size: 17px;
+}
+
+main {
+  max-width: 750px;
+  margin: auto;
+  padding: 18px;
+}
+
+h2 {
+  font-size: 25px;
+}
+button {
+  background: #287b65;
+  color: white;
+  border: none;
+  border-radius: 14px;
+  padding: 16px 22px;
+  margin: 8px;
+  font-size: 20px;
+  font-weight: bold;
+  cursor: pointer;
+  min-height: 58px;
+}
+
+button:focus {
+  outline: 3px solid #e3a52c;
+}
+
+button:hover {
+  background: #185441;
+}
+
+.game-card {
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 22px 16px;
+  margin: 15px auto;
+  max-width: 650px;
+  box-shadow: 0 4px 14px #00000015;
+  border: 1px solid #dce9e1;
+}
+
+#gameArea {
+  display: none;
+}
+
+#message {
+  font-size: 20px;
+  font-weight: bold;
+  min-height: 30px;
+}
+
+#score {
+  font-size: 19px;
+  font-weight: bold;
+  color: #236b59;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  max-width: 420px;
+  margin: 20px auto;
+}
+
+.memory-card {
+  height: 85px;
+  font-size: 32px;
+  background: #e2eee9;
+  color: #24352f;
+  padding: 5px;
+}
+
+.memory-card:disabled {
+  background: #b9dfce;
+  color: #24352f;
+}
+
+.option {
+  display: inline-block;
+  min-width: 100px;
+}
+
+footer {
+  padding: 20px;
+  color: #53665e;
+}
+
+@media(max-width: 400px) {
+  .cards {
+    gap: 5px;
+  }
+  .memory-card {
+    height: 70px;
+    font-size: 25px;
+    margin: 0;
+  }
+  button {
+    font-size: 17px;
+  }
+}
+  @media (min-width: 600px) {
+  .game-card {
+    padding: 25px;
+  }
+
+  main {
+    max-width: 900px;
+    margin: auto;
+    padding: 20px;
+  }
+  }
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>🌼 MindCare</h1>
+  <p>Cognitive Games and Memory Assistance</p>
+</header>
+
+<main>
+
+<section id="login" class="game-card">
+  <h2>🌼 Welcome to MindCare</h2>
+  <p>Please enter your details to continue.</p>
+
+  <input
+    type="text"
+    id="userName"
+    placeholder="Enter your name"
+    style="padding:15px;width:90%;font-size:18px;border-radius:10px;"
+  >
+
+  <h3>Select Account Type</h3>
+
+<button onclick="login('Patient')">
+  👴 Patient
+</button>
+
+  <button onclick="login('Caregiver')">
+    👩‍⚕️ Caregiver
+  </button>
+</section>
+  <section id="home">
+  <h2>Welcome!</h2>
+  <p>Let's play some simple and enjoyable games.</p>
+  <p id="score">Your Score: 0</p>
+
+  <div class="game-card">
+    <h2>🧠 Choose a Game</h2>
+    <button onclick="startGame('memory')">Memory Matching</button>
+    <button onclick="startGame('number')">Number Sequence</button>
+    <button onclick="startGame('picture')">Picture Recognition</button>
+    <button onclick="startGame('color')">Color Recognition</button>
+    <button onclick="patientLogout()">🚪 Logout</button>
+  </div>
+</section>
+
+  <section id="gameArea" class="game-card" style="display:none;">
+  <h2 id="gameTitle">Game</h2>
+  <p id="question">Game instructions</p>
+  <div id="gameContent"></div>
+  <p id="message" aria-live="polite"></p>
+
+  <button onclick="goHome()">🏠 Home</button>
+  <button onclick="restartGame()">🔄 Play Again</button>
+  <button onclick="patientLogout()">Logout</button>
+  </section>
+
+<section id="caregiverDashboard" class="game-card" style="display:none;">
+
+  <h2>👩‍⚕️ Caregiver Dashboard</h2>
+  <p>Monitor patient game activity</p>
+
+  <div class="game-card">
+    <h3>➕ Add Patient</h3>
+
+    <input id="patientName"
+      placeholder="Patient name"
+      style="padding:12px;font-size:18px;width:90%;">
+
+    <input id="patientAge"
+      type="number"
+      placeholder="Patient age"
+      style="padding:12px;font-size:18px;width:90%;margin-top:10px;">
+
+    <br>
+
+    <button onclick="addPatient()">Add Patient</button>
+  </div>
+<h3>📊 Patient Progress Chart</h3>
+<canvas id="progressChart" width="350" height="200"></canvas>
+  <h3>👴 Patient List</h3>
+  <div id="patientList">
+    No patients added yet.
+  </div>
+
+  <button onclick="caregiverLogout()">Logout</button>
+
+</section>
+
+</main>
+
+<footer>
+  <p>MindCare | Simple Games for Mental Engagement</p>
+  <p>Play at your own pace. Have fun!</p>
+</footer>
+
+<script>
+let score = 0;
+let currentGame = "";
+  let currentPatient = "";
+let gamesPlayed = 0;
+
+function updateScore() {
+  document.getElementById("score").innerText =
+    "Your Score: " + score;
+}
+
+function startGame(game) {
+  gamesPlayed++;
+  currentGame = game;
+  const patient = patients.find(p => p.name === currentPatient);
+
+if (patient) {
+  if (!patient.gameHistory) {
+    patient.gameHistory = [];
+  }
+
+  patient.gameHistory.push({
+    game: game,
+    date: new Date().toLocaleString(),
+    score: 0
+  });
+
+  patient.gamesPlayed = gamesPlayed;
+
+  localStorage.setItem("patients", JSON.stringify(patients));
+}
+  document.getElementById("home").style.display = "none";
+  document.getElementById("gameArea").style.display = "block";
+  document.getElementById("message").innerText = "";
+  document.getElementById("gameContent").innerHTML = "";
+
+  if (game === "memory") memoryGame();
+  if (game === "number") numberGame();
+  if (game === "picture") pictureGame();
+  if (game === "color") colorGame();
+}
+
+function goHome() {
+  document.getElementById("gameArea").style.display = "none";
+  document.getElementById("home").style.display = "block";
+}
+
+function restartGame() {
+  startGame(currentGame);
+}
+
+
+function correctAnswer() {
+  score++;
+  updateScore();
+
+  const patient = patients.find(p => p.name === currentPatient);
+
+  if (patient) {
+    patient.score = score;
+    patient.gamesPlayed = gamesPlayed;
+    if (!patient.gameHistory) {
+  patient.gameHistory = [];
+}
+
+const latestGame = patient.gameHistory[patient.gameHistory.length - 1];
+
+if (latestGame && latestGame.game === currentGame) {
+  latestGame.score++;
+}
+
+    if (!patient.gameScores) {
+      patient.gameScores = {
+        memory: 0,
+        number: 0,
+        picture: 0,
+        color: 0
+      };
+    }
+
+    patient.gameScores[currentGame]++;
+
+    localStorage.setItem("patients", JSON.stringify(patients));
+    displayPatients();
+  }
+
+  document.getElementById("message").innerText =
+    "Wonderful! Correct answer! ⭐";
+}
+
+
+function login(role) {
+  const name = document.getElementById("userName").value.trim();
+
+  if (!name) {
+    alert("Please enter your name");
+    return;
+  }
+
+  document.getElementById("login").style.display = "none";
+
+  if (role === "Patient") {
+    currentPatient = name;
+gamesPlayed = 0;
+score = 0;
+updateScore();
+    document.getElementById("caregiverDashboard").style.display = "none";
+    document.getElementById("home").style.display = "block";
+    document.getElementById("gameArea").style.display = "none";
+    
+  } else {
+    document.getElementById("home").style.display = "none";
+    document.getElementById("gameArea").style.display = "none";
+    document.getElementById("caregiverDashboard").style.display = "block";
+    displayPatients();
+  }
+}
+
+function memoryGame() {
+  document.getElementById("gameTitle").innerText =
+    "🧠 Memory Matching";
+
+  document.getElementById("question").innerText =
+    "Find two matching pictures.";
+
+  let items = ["🍎","🐶","🌸","⭐","🍎","🐶","🌸","⭐"];
+  items.sort(() => Math.random() - 0.5);
+
+  let first = null;
+  let locked = false;
+  let matches = 0;
+
+  let area = document.getElementById("gameContent");
+  area.innerHTML = '<div class="cards" id="cards"></div>';
+
+  items.forEach((item, index) => {
+    let btn = document.createElement("button");
+    btn.className = "memory-card";
+    btn.innerText = "?";
+    btn.setAttribute("aria-label", "Hidden card " + (index + 1));
+
+    btn.onclick = function() {
+      if (locked || btn.disabled || btn === first) return;
+
+      btn.innerText = item;
+      btn.disabled = true;
+
+      if (!first) {
+        first = btn;
+      } else {
+        if (first.innerText === btn.innerText) {
+          matches++;
+          correctAnswer();
+          first = null;
+
+          if (matches === 4) {
+            document.getElementById("message").innerText =
+              "Amazing! You matched all the pictures! 🎉";
+          }
+        } else {
+          locked = true;
+          let previous = first;
+          first = null;
+
+          setTimeout(() => {
+            previous.innerText = "?";
+            btn.innerText = "?";
+            previous.disabled = false;
+            btn.disabled = false;
+            locked = false;
+          }, 1000);
+        }
+      }
+    };
+
+    document.getElementById("cards").appendChild(btn);
+  });
+}
+
+let numberQuestions = [
+  {q:"2, 4, 6, ?", a:["7","8","10"], correct:"8"},
+  {q:"1, 2, 3, ?", a:["4","6","8"], correct:"4"},
+  {q:"5, 10, 15, ?", a:["18","20","25"], correct:"20"},
+  {q:"10, 20, 30, ?", a:["35","40","50"], correct:"40"}
+];
+
+function numberGame() {
+  document.getElementById("gameTitle").innerText =
+    "🔢 Number Sequence";
+
+  let q = numberQuestions[
+    Math.floor(Math.random() * numberQuestions.length)
+  ];
+
+  document.getElementById("question").innerText =
+    "What number comes next?";
+
+  document.getElementById("gameContent").innerHTML =
+    "<h2 style='font-size:32px'>" + q.q + "</h2>";
+
+  q.a.forEach(answer => {
+    let btn = document.createElement("button");
+    btn.className = "option";
+    btn.innerText = answer;
+    btn.onclick = () => {
+      if (answer === q.correct) {
+        correctAnswer();
+      } else {
+        document.getElementById("message").innerText =
+          "Try again. Take your time!";
+      }
+    };
+    document.getElementById("gameContent").appendChild(btn);
+  });
+}
+
+let pictures = [
+  {q:"🍎", a:["Apple","Car","House"], correct:"Apple"},
+  {q:"🐶", a:["Cat","Dog","Bird"], correct:"Dog"},
+  {q:"🌞", a:["Sun","Moon","Star"], correct:"Sun"},
+  {q:"🚗", a:["Bus","Car","Train"], correct:"Car"}
+];
+
+function pictureGame() {
+  document.getElementById("gameTitle").innerText =
+    "🖼️ Picture Recognition";
+
+  let p = pictures[Math.floor(Math.random() * pictures.length)];
+
+  document.getElementById("question").innerText =
+    "What is this picture?";
+
+  document.getElementById("gameContent").innerHTML =
+    "<div style='font-size:85px'>" + p.q + "</div>";
+
+  p.a.forEach(answer => {
+    let btn = document.createElement("button");
+    btn.className = "option";
+    btn.innerText = answer;
+    btn.onclick = () => {
+      if (answer === p.correct) {
+        correctAnswer();
+      } else {
+        document.getElementById("message").innerText =
+          "Try again. Take your time!";
+      }
+    };
+    document.getElementById("gameContent").appendChild(btn);
+  });
+}
+
+let colors = [
+  {name:"Red", value:"#e53935"},
+  {name:"Blue", value:"#2878d0"},
+  {name:"Green", value:"#2e9d50"},
+  {name:"Yellow", value:"#f3c623"}
+];
+
+function colorGame() {
+  document.getElementById("gameTitle").innerText =
+    "🎨 Color Recognition";
+
+  let c = colors[Math.floor(Math.random() * colors.length)];
+
+  document.getElementById("question").innerText =
+    "Which color is shown below?";
+
+  document.getElementById("gameContent").innerHTML =
+    "<div style='width:140px;height:110px;background:" +
+    c.value + ";border-radius:15px;margin:20px auto'></div>";
+
+  colors.forEach(color => {
+    let btn = document.createElement("button");
+    btn.className = "option";
+    btn.innerText = color.name;
+    btn.onclick = () => {
+      if (color.name === c.name) {
+        correctAnswer();
+      } else {
+        document.getElementById("message").innerText =
+          "Try again. Take your time!";
+      }
+    };
+    document.getElementById("gameContent").appendChild(btn);
+  });
+}
+updateScore();
+document.getElementById("home").style.display = "none";
+document.getElementById("gameArea").style.display = "none";
+
+let patients = JSON.parse(localStorage.getItem("patients")) || [];
+
+function addPatient() {
+  const name = document.getElementById("patientName").value.trim();
+  const age = document.getElementById("patientAge").value;
+
+  if (name === "" || age === "") {
+    alert("Please enter patient name and age.");
+    return;
+  }
+
+  if (Number(age) < 1 || Number(age) > 120) {
+    alert("Please enter a valid age.");
+    return;
+  }
+
+  patients.push({
+  name: name,
+  age: age,
+  score: 0,
+  gamesPlayed: 0,
+    gameHistory: [],
+  gameScores: {
+    memory: 0,
+    number: 0,
+    picture: 0,
+    color: 0
+  }
+  });
+  localStorage.setItem("patients", JSON.stringify(patients));
+
+  displayPatients();
+
+  document.getElementById("patientName").value = "";
+  document.getElementById("patientAge").value = "";
+}
+  
+function displayPatients() {
+  const list = document.getElementById("patientList");
+
+  list.innerHTML = "";
+
+  patients.forEach((patient, index) => {
+    const card = document.createElement("div");
+    card.className = "game-card";
+
+    card.innerHTML =
+      "<h3>👴 " + patient.name + "</h3>" +
+      "<p>Age: " + patient.age + "</p>" +
+      "<p>Games played: " + (patient.gamesPlayed || 0) + "</p>" +
+      "<p>Total score: " + (patient.score || 0) + "</p>" +
+      "<hr>" +
+      "<h4>🎮 Individual Game Scores</h4>" +
+      "<p>🧠 Memory Matching: " + (patient.gameScores?.memory || 0) + "</p>" +
+      "<p>🔢 Number Sequence: " + (patient.gameScores?.number || 0) + "</p>" +
+      "<p>🖼️ Picture Recognition: " + (patient.gameScores?.picture || 0) + "</p>" +
+      "<p>🎨 Color Recognition: " + (patient.gameScores?.color || 0) + "</p>" +
+"<hr>" +
+"<h4>📅 Game History</h4>" +
+(patient.gameHistory && patient.gameHistory.length > 0
+  ? patient.gameHistory.slice().reverse().map(item =>
+      "<p>🎮 " + item.game + " | " + item.date +
+      " | Score: " + item.score + "</p>"
+    ).join("")
+  : "<p>No games played yet.</p>");
+
+    list.appendChild(card);
+    });
+
+  drawProgressChart();
+}
+
+
+function caregiverLogout() {
+  document.getElementById("caregiverDashboard").style.display = "none";
+  document.getElementById("login").style.display = "block";
+}
+function patientLogout() {
+  document.getElementById("gameArea").style.display = "none";
+  document.getElementById("home").style.display = "none";
+  document.getElementById("login").style.display = "block";
+    }
+  updateScore();
+  function drawProgressChart() {
+  const canvas = document.getElementById("progressChart");
+
+  if (!canvas) return;
+
+  const ctx = canvas.getContext("2d");
+
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  const scores = [
+    patients.reduce((sum, p) => sum + (p.gameScores?.memory || 0), 0),
+    patients.reduce((sum, p) => sum + (p.gameScores?.number || 0), 0),
+    patients.reduce((sum, p) => sum + (p.gameScores?.picture || 0), 0),
+    patients.reduce((sum, p) => sum + (p.gameScores?.color || 0), 0)
+  ];
+
+  const labels = ["Memory", "Number", "Picture", "Color"];
+  const maxScore = Math.max(...scores, 1);
+
+  ctx.font = "12px Arial";
+  ctx.textAlign = "center";
+ctx.beginPath();
+ctx.moveTo(20, 155);
+ctx.lineTo(350, 155);
+ctx.strokeStyle = "#888";
+ctx.stroke();
+  scores.forEach((value, index) => {
+    const x = 45 + index * 85;
+    const barHeight = (value / maxScore) * 120;
+
+    ctx.fillStyle = "#4CAF50";
+    ctx.fillRect(x, 155 - barHeight, 40, barHeight);
+
+    ctx.fillStyle = "#222";
+    ctx.fillText(value, x + 20, 145 - barHeight);
+    ctx.fillText(labels[index], x + 20, 175);
+  });
+  }
+</script>
+
+</body>
+</html>
