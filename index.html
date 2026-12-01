@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#eaf4ef">
+<title>MindBloom AI | Every Memory Matters</title>
+<style>
+:root{--ink:#102f43;--muted:#526b78;--green:#087b59;--green2:#0a9b6d;--mint:#e6f6ed;--blue:#e8f2ff;--purple:#f1eaff;--white:#fff;--line:#d5e5e4;--shadow:0 22px 45px #17485c20;--deep-shadow:0 26px 45px #103e5630}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:linear-gradient(135deg,#f8fbf8 0%,#f0f5ff 50%,#f8f4ff 100%);color:var(--ink);font-size:17px;line-height:1.55;overflow-x:hidden}
+a{color:inherit}
+button,input{font:inherit}
+:focus-visible{outline:3px solid #135da0;outline-offset:4px}
+.skip{position:absolute;left:-9999px;top:8px;padding:10px;background:white;z-index:99}.skip:focus{left:8px}
+header{position:sticky;top:0;z-index:20;padding:14px clamp(16px,4vw,58px);background:#f8fbf6d9;backdrop-filter:blur(18px);border-bottom:1px solid #dbe8e5}
+.nav{max-width:1400px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-weight:900;font-size:1.35rem;letter-spacing:-.04em;white-space:nowrap}
+.brand-mark{width:46px;height:46px;display:grid;place-items:center;border-radius:16px;color:white;font-size:26px;background:linear-gradient(145deg,#24b98a,#08614e);box-shadow:inset 3px 3px 6px #ffffff75,inset -4px -5px 8px #064c3e55,0 8px 14px #0c77522c}
+.brand span:last-child span{color:#1688ca}
+.navlinks{display:flex;align-items:center;gap:5px;padding:7px;border-radius:999px;background:#ffffff9c;border:1px solid #fff;box-shadow:inset 0 1px 2px #fff,0 10px 25px #163c5012}
+.navlinks a{padding:10px 14px;border-radius:999px;text-decoration:none;font-weight:750;font-size:.95rem;white-space:nowrap}
+.navlinks a:hover,.navlinks a.active{background:linear-gradient(145deg,#19a875,#08714f);color:white;box-shadow:0 5px 12px #087b5938}
+.btn{border:0;border-radius:16px;padding:13px 20px;min-height:48px;display:inline-flex;align-items:center;justify-content:center;gap:9px;text-decoration:none;font-weight:850;cursor:pointer;transition:transform .18s,box-shadow .18s,filter .18s}
+.btn:hover{transform:translateY(-3px)}
+.btn:active{transform:translateY(1px)}
+.primary{color:white;background:linear-gradient(145deg,#19b783,#06694c);box-shadow:inset 2px 2px 4px #ffffff65,inset -3px -4px 7px #034a3670,0 12px 22px #087b5937}
+.secondary{color:#173b51;background:linear-gradient(145deg,#fff,#e8f0f8);border:1px solid white;box-shadow:inset 1px 1px 2px white,0 8px 17px #234b681c}
+.login{border-radius:999px}
+main{max-width:1400px;margin:auto;padding:0 clamp(16px,4vw,58px)}
+.hero{min-height:560px;padding:54px 0 36px;display:grid;grid-template-columns:1.02fr .98fr;gap:22px;align-items:center;position:relative}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid #d3e9d8;border-radius:999px;padding:8px 14px;background:linear-gradient(120deg,#e6f8e9,#f4fbf4);font-size:.9rem;font-weight:850;color:#17654e;box-shadow:inset 1px 1px 3px white,0 5px 14px #2d745019}
+h1{font-size:clamp(2.6rem,5.4vw,5rem);line-height:1.04;letter-spacing:-.065em;margin:21px 0 20px;max-width:720px}
+.gradient-text{background:linear-gradient(90deg,#12374a,#0b9b6b 70%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:clamp(1.08rem,1.7vw,1.28rem);color:#425f6c;max-width:570px}
+.hero-actions{display:flex;gap:13px;flex-wrap:wrap;margin:26px 0 18px}
+.note{color:#637982;font-size:.92rem}
+.scene{min-height:440px;position:relative;display:grid;place-items:center;perspective:1000px;isolation:isolate}
+.scene-glow{position:absolute;width:88%;height:82%;border-radius:50%;background:radial-gradient(ellipse,#c8e8e6 0%,#e5eefe 50%,#f0e8ff 72%,transparent 73%);filter:blur(3px);z-index:-2}
+.orbit{position:absolute;width:82%;height:44%;border:2px solid #fff9;border-radius:50%;transform:rotate(-16deg);box-shadow:0 0 25px #85e2cf55;z-index:-1}
+.couple-card{position:relative;width:min(420px,86%);padding:24px 24px 20px;border-radius:34px;text-align:center;background:linear-gradient(145deg,#ffffffed,#eaf7f2dc);border:1px solid #fff;box-shadow:inset 2px 2px 4px #fff, inset -7px -8px 15px #b8d9d5aa,var(--deep-shadow);transform:rotateY(-7deg) rotateX(3deg);transition:transform .3s}
+.scene:hover .couple-card{transform:rotateY(0) rotateX(0) translateY(-5px)}
+.people{font-size:clamp(5rem,10vw,8rem);line-height:1.25;filter:drop-shadow(0 12px 8px #3b728333);letter-spacing:-.3em;margin-right:.3em}
+.couple-card h2{font-size:1.45rem;margin:8px 0 5px}
+.couple-card p{color:var(--muted);margin:0}
+.float-chip{position:absolute;display:grid;place-items:center;width:78px;height:78px;border-radius:23px;font-size:2.25rem;background:linear-gradient(145deg,#fff,#e5f1ff);border:1px solid #fff;box-shadow:inset 2px 2px 4px #fff, inset -4px -5px 8px #c7d8e6,0 18px 25px #31546b2b;animation:float 4.5s ease-in-out infinite}
+.chip-brain{left:3%;top:8%;transform:rotate(-8deg)}.chip-calendar{right:2%;top:13%;animation-delay:-1s}.chip-puzzle{left:1%;bottom:17%;animation-delay:-2s}.chip-heart{right:5%;bottom:13%;animation-delay:-.5s}
+@keyframes float{0%,100%{translate:0 0}50%{translate:0 -13px}}
+.section{padding:38px 0}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:23px}
+.section-head h2{font-size:clamp(1.8rem,3vw,2.6rem);line-height:1.15;letter-spacing:-.04em;margin:0 0 8px}
+.section-head p{margin:0;color:var(--muted);max-width:650px}
+.features{display:grid;grid-template-columns:repeat(4,1fr);gap:19px}
+.feature{position:relative;overflow:hidden;min-height:255px;padding:24px;border-radius:27px;border:1px solid #fff;background:linear-gradient(145deg,#fff,#e9f2ff);box-shadow:inset 2px 2px 5px #fff,inset -6px -7px 12px #c9dce8aa,0 17px 28px #234e6518;transform-style:preserve-3d;transition:transform .2s,box-shadow .2s}
+.feature:nth-child(2){background:linear-gradient(145deg,#fff,#e9f8d9);box-shadow:inset 2px 2px 5px #fff,inset -6px -7px 12px #cddfbaaa,0 17px 28px #234e6518}
+.feature:nth-child(3){background:linear-gradient(145deg,#fff,#f1e8ff);box-shadow:inset 2px 2px 5px #fff,inset -6px -7px 12px #d7c9ebaa,0 17px 28px #234e6518}
+.feature:nth-child(4){background:linear-gradient(145deg,#fff,#ddf7f6);box-shadow:inset 2px 2px 5px #fff,inset -6px -7px 12px #b7dddaaa,0 17px 28px #234e6518}
+.feature:hover{box-shadow:inset 2px 2px 5px #fff,0 25px 40px #234e6529}
+.feature-icon{width:68px;height:68px;display:grid;place-items:center;font-size:2.25rem;border-radius:22px;background:#ffffffb8;box-shadow:inset 2px 2px 5px white,0 10px 18px #234e651c;transform:translateZ(24px);margin-bottom:18px}
+.feature h3{font-size:1.2rem;margin:0 0 7px;transform:translateZ(16px)}
+.feature p{font-size:.98rem;color:#4c6572;margin:0 0 16px}
+.feature a{font-weight:850;color:#087353;text-decoration:none}
+.feature a:hover{text-decoration:underline}
+.bottom-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.info-panel{border-radius:28px;padding:26px;background:#ffffffad;border:1px solid white;box-shadow:inset 1px 1px 4px #fff,0 14px 30px #254c6015}
+.info-panel h2{margin:0 0 9px;font-size:1.5rem}
+.info-panel p{color:var(--muted);margin:0 0 15px}
+.pills{display:flex;gap:9px;flex-wrap:wrap}.pill{background:#e7f6ed;border:1px solid #d4e9dc;border-radius:999px;padding:8px 12px;font-weight:750;font-size:.9rem}
+.disclaimer{margin:26px 0 40px;border-radius:20px;padding:17px 20px;background:#fff8df;border:1px solid #e7d99b;color:#4d421d}
+footer{background:#e9f4ee;border-top:1px solid #d5e5df;padding:26px clamp(16px,4vw,58px);color:#49636d}
+.footer-inner{max-width:1400px;margin:auto;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+dialog{border:1px solid #fff;border-radius:24px;max-width:460px;width:calc(100% - 32px);padding:26px;background:linear-gradient(145deg,#fff,#edf7f3);box-shadow:0 25px 70px #0d304755;color:var(--ink)}
+dialog::backdrop{background:#12344570;backdrop-filter:blur(4px)}
+dialog h2{margin-top:0}
+.dialog-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:20px}
+.status{min-height:25px;color:#0b7252;font-weight:750}
+@media(max-width:1000px){.nav{flex-wrap:wrap}.navlinks{order:3;width:100%;justify-content:center;flex-wrap:wrap}.hero{grid-template-columns:1fr 1fr}.features{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){header{position:static}.nav{justify-content:center}.brand{margin-right:auto}.login{display:none}.navlinks{overflow-x:auto;justify-content:flex-start;flex-wrap:nowrap}.navlinks a{font-size:.88rem;padding:9px 11px}.hero{grid-template-columns:1fr;padding-top:36px}.scene{min-height:350px}.couple-card{width:76%}.float-chip{width:60px;height:60px;font-size:1.8rem;border-radius:18px}.bottom-grid{grid-template-columns:1fr}.features{gap:13px}.feature{padding:19px;min-height:245px}}
+@media(max-width:460px){body{font-size:16px}.features{grid-template-columns:1fr}.feature{min-height:0}.hero-actions .btn{width:100%}.scene{min-height:320px}.people{font-size:5.2rem}.section{padding:27px 0}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header>
+  <div class="nav">
+    <a class="brand" href="#home" aria-label="MindBloom AI home"><span class="brand-mark" aria-hidden="true">✿</span><span>MindBloom <span>AI</span></span></a>
+    <nav class="navlinks" aria-label="Main navigation">
+      <a class="active" href="#home">⌂ Home</a><a href="#games">🧩 Brain Games</a><a href="#reminders">🔔 Reminders</a><a href="#caregiver">♡ Caregiver</a><a href="#about">ⓘ About</a>
+    </nav>
+    <button class="btn primary login" id="loginBtn">♙ Caregiver login</button>
+  </div>
+</header>
+<main id="main">
+  <section class="hero" id="home">
+    <div class="hero-copy">
+      <span class="eyebrow">✦ AI-inspired dementia support</span>
+      <h1>A Brighter Mind,<br><span class="gradient-text">A Happier Tomorrow</span></h1>
+      <p class="lead">Engaging cognitive games, helpful reminders, and caring support — all in one welcoming place.</p>
+      <div class="hero-actions"><a class="btn primary" href="#games">▶ Start a Brain Game <span aria-hidden="true">→</span></a><a class="btn secondary" href="#features">Explore Features ↓</a></div>
+      <p class="note">A gentle experience, designed for older adults and the people who care for them.</p>
+    </div>
+    <div class="scene" aria-label="Decorative illustration representing older adults enjoying activities together">
+      <div class="scene-glow"></div><div class="orbit"></div>
+      <div class="float-chip chip-brain" aria-hidden="true">🧠</div><div class="float-chip chip-calendar" aria-hidden="true">📅</div><div class="float-chip chip-puzzle" aria-hidden="true">🧩</div><div class="float-chip chip-heart" aria-hidden="true">💚</div>
+      <div class="couple-card">
+        <div class="people" aria-hidden="true">👴🏻👵🏻</div>
+        <h2>Let's enjoy a moment together</h2>
+        <p>Small steps. Familiar routines. Meaningful moments.</p>
+      </div>
+    </div>
+  </section>
+  <section class="section" id="features">
+    <div class="section-head"><div><h2>Support for everyday moments</h2><p>Clear choices and friendly tools help make the day feel a little easier.</p></div></div>
+    <div class="features">
+      <article class="feature" id="games"><div class="feature-icon" aria-hidden="true">🧩</div><h3>Brain Games</h3><p>Enjoy simple matching activities, puzzles, and memory games at your own pace.</p><a href="#games-demo" data-open="games">Play a game →</a></article>
+      <article class="feature" id="reminders"><div class="feature-icon" aria-hidden="true">🔔</div><h3>Daily Reminders</h3><p>Keep daily routines, appointments, and activities easy to find.</p><a href="#reminder-demo" data-open="reminders">View reminders →</a></article>
+      <article class="feature" id="caregiver"><div class="feature-icon" aria-hidden="true">🤝</div><h3>Caregiver Support</h3><p>Find helpful tips for building calm routines and shared activities.</p><a href="#caregiver-demo" data-open="caregiver">Caregiver tools →</a></article>
+      <article class="feature" id="progress"><div class="feature-icon" aria-hidden="true">📈</div><h3>Track Progress</h3><p>Review activity participation with simple, encouraging summaries.</p><a href="#progress-demo" data-open="progress">View progress →</a></article>
+    </div>
+  </section>
+  <section class="section bottom-grid" id="about">
+    <article class="info-panel"><h2>Made to feel comfortable</h2><p>Readable text, strong contrast, spacious buttons, clear navigation, and reduced-motion support help keep the experience approachable.</p><div class="pills"><span class="pill">✓ Senior-friendly</span><span class="pill">✓ Calm colors</span><span class="pill">✓ Simple navigation</span></div></article>
+    <article class="info-panel"><h2>A shared journey</h2><p>Caregivers can help choose familiar activities, support daily routines, and celebrate time spent together — without pressure to perform.</p><button class="btn secondary" id="tipsBtn">Show a caregiver tip</button><p class="status" id="tipText" role="status" aria-live="polite"></p></article>
+  </section>
+  <div class="disclaimer"><strong>Important:</strong> This platform is designed to support engagement and daily routines. Its activities do not diagnose, prevent, or treat dementia and are not a substitute for professional medical advice or care.</div>
+</main>
+<footer><div class="footer-inner"><strong>🌿 MindBloom AI — Every Memory Matters</strong><span>Designed with kindness, clarity, and accessibility.</span></div></footer>
+
+<dialog id="featureDialog" aria-labelledby="dialogTitle">
+  <h2 id="dialogTitle">Welcome to MindBloom AI</h2><p id="dialogText">This section is a homepage preview. Your project team can connect the relevant module here.</p>
+  <div class="dialog-actions"><button class="btn secondary" id="closeDialog">Close</button><button class="btn primary" id="dialogContinue">Got it</button></div>
+</dialog>
+<script>
+(() => {
+  const dialog = document.getElementById('featureDialog');
+  const title = document.getElementById('dialogTitle');
+  const text = document.getElementById('dialogText');
+  const messages = {
+    games: ['Brain Games', 'Your teammate can connect the cognitive games module here. Keep games short, familiar, and pressure-free.'],
+    reminders: ['Daily Reminders', 'Your teammate can connect the daily schedule, reminders, and routine management module here.'],
+    caregiver: ['Caregiver Support', 'Your teammate can connect caregiver resources, preferences, and support tools here.'],
+    progress: ['Progress Tracking', 'Your teammate can connect the progress dashboard and activity reports here.']
+  };
+  document.querySelectorAll('[data-open]').forEach(link => link.addEventListener('click', event => {
+    event.preventDefault();
+    const key = link.dataset.open;
+    title.textContent = messages[key][0];
+    text.textContent = messages[key][1];
+    if (typeof dialog.showModal === 'function') dialog.showModal();
+    else alert(messages[key][1]);
+  }));
+  document.getElementById('loginBtn').addEventListener('click', () => {
+    title.textContent = 'Caregiver login';
+    text.textContent = 'Login is a design placeholder. Secure authentication should be added by the integration team before real personal data is used.';
+    if (typeof dialog.showModal === 'function') dialog.showModal();
+    else alert(text.textContent);
+  });
+  const close = () => dialog.close();
+  document.getElementById('closeDialog').addEventListener('click', close);
+  document.getElementById('dialogContinue').addEventListener('click', close);
+  dialog.addEventListener('click', event => { if (event.target === dialog) close(); });
+  const tips = [
+    'Offer two simple choices at a time to make decisions feel easier.',
+    'Celebrate participation and shared time rather than speed or scores.',
+    'A familiar photo, song, or routine can be a comforting activity starter.',
+    'If someone seems tired or frustrated, pause and try again another time.'
+  ];
+  let tip = 0;
+  document.getElementById('tipsBtn').addEventListener('click', () => {
+    document.getElementById('tipText').textContent = tips[tip % tips.length];
+    tip++;
+  });
+  document.querySelectorAll('.navlinks a').forEach(link => link.addEventListener('click', () => {
+    document.querySelectorAll('.navlinks a').forEach(item => item.classList.remove('active'));
+    link.classList.add('active');
+  }));
+  // Subtle 3D tilt for pointer devices; disabled for touch and reduced-motion preferences.
+  const cards = document.querySelectorAll('.feature');
+  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches &&
+      !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    cards.forEach(card => {
+      card.addEventListener('pointermove', event => {
+        const rect = card.getBoundingClientRect();
+        const x = (event.clientX - rect.left) / rect.width;
+        const y = (event.clientY - rect.top) / rect.height;
+        card.style.transform = `perspective(800px) rotateX(${(0.5-y)*5}deg) rotateY(${(x-0.5)*6}deg) translateY(-3px)`;
+      });
+      card.addEventListener('pointerleave', () => card.style.transform = '');
+    });
+  }
+})();
+</script>
+</body>
+</html>
