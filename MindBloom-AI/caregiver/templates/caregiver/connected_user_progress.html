@@ -1,0 +1,219 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cognitive Progress Monitoring</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px;
+            font-family: Arial, sans-serif;
+            background: #f4f6fb;
+            color: #263248;
+        }
+
+        .container {
+            max-width: 1150px;
+            margin: auto;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        h1, h2 {
+            color: #253b80;
+        }
+
+        .back-link {
+            background: #253b80;
+            color: white;
+            padding: 11px 18px;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 23px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+        }
+
+        .stat-card h2 {
+            margin: 0;
+            font-size: 28px;
+        }
+
+        .stat-card p {
+            color: #68748a;
+            margin-bottom: 0;
+        }
+
+        .table-card {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            overflow-x: auto;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 750px;
+        }
+
+        th, td {
+            padding: 14px;
+            text-align: left;
+            border-bottom: 1px solid #e5e9f1;
+        }
+
+        th {
+            background: #f0f3fa;
+            color: #253b80;
+        }
+
+        tr:hover {
+            background: #f8faff;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 30px;
+            color: #68748a;
+        }
+
+        .note {
+            background: #eaf0ff;
+            color: #253b80;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 22px;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <div>
+            <h1>Cognitive Progress Monitoring</h1>
+            <p>
+                Progress information for
+                <strong>{{ connection.care_recipient.username }}</strong>
+            </p>
+        </div>
+
+        <a href="{% url 'caregiver:caregiver_dashboard' %}"
+           class="back-link">
+            Back to Caregiver Dashboard
+        </a>
+    </div>
+
+    <div class="note">
+        This page displays saved cognitive game performance
+        records for your approved connection.
+    </div>
+
+    <div class="stats">
+
+        <div class="stat-card">
+            <h2>{{ total_games }}</h2>
+            <p>Total Games Played</p>
+        </div>
+
+        <div class="stat-card">
+            <h2>{{ average_score }}</h2>
+            <p>Average Score</p>
+        </div>
+
+        <div class="stat-card">
+            <h2>{{ average_accuracy }}%</h2>
+            <p>Average Accuracy</p>
+        </div>
+
+        <div class="stat-card">
+            <h2>{{ average_time }} sec</h2>
+            <p>Average Completion Time</p>
+        </div>
+
+    </div>
+
+    <div class="table-card">
+
+        <h2>Recent Game Performance</h2>
+
+        {% if performances %}
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Game</th>
+                        <th>Score</th>
+                        <th>Accuracy</th>
+                        <th>Time (sec)</th>
+                        <th>Attempts</th>
+                        <th>Difficulty</th>
+                        <th>Played At</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for game in performances %}
+                        <tr>
+                            <td>{{ game.game_name }}</td>
+                            <td>{{ game.score }}</td>
+                            <td>{{ game.accuracy }}%</td>
+                            <td>{{ game.completion_time }}</td>
+                            <td>{{ game.attempts }}</td>
+                            <td>{{ game.difficulty }}</td>
+                            <td>{{ game.played_at|date:"d M Y, h:i A" }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+        {% else %}
+
+            <div class="empty">
+                <h3>No game records available</h3>
+                <p>The connected user has not saved any game results yet.</p>
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+</body>
+</html>

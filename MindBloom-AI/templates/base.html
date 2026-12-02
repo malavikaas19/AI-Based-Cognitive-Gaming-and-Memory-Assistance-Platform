@@ -1,0 +1,565 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}MindBloom AI{% endblock %}</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --green: #38a982;
+            --green-dark: #217b60;
+            --green-deep: #175b49;
+            --mint: #e7f7ef;
+            --mint-light: #f1faf5;
+            --blue: #6bb8df;
+            --blue-light: #eaf6fc;
+            --purple: #a995d5;
+            --purple-light: #f2effa;
+            --pink-light: #fff0f3;
+            --ink: #254b43;
+            --muted: #849992;
+            --background: #f4faf6;
+            --white: #ffffff;
+            --border: #e5f0e9;
+            --shadow: 0 8px 28px rgba(47, 112, 82, .07);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: var(--background);
+            color: var(--ink);
+            min-height: 100vh;
+        }
+
+        a {
+            color: inherit;
+        }
+
+        button, input, select, textarea {
+            font-family: inherit;
+        }
+
+        /* MAIN APPLICATION */
+
+        .app-layout {
+            min-height: 100vh;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 265px;
+            height: 100vh;
+            padding: 25px 18px;
+            display: flex;
+            flex-direction: column;
+            background: linear-gradient(180deg, #ffffff 0%, #f2fbf6 100%);
+            border-right: 1px solid #e3f0e8;
+            box-shadow: 5px 0 25px rgba(45, 105, 75, .035);
+            z-index: 1000;
+            overflow-y: auto;
+            transition: transform .25s ease;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 5px 8px 30px;
+            text-decoration: none;
+        }
+
+        .brand-icon {
+            width: 48px;
+            height: 48px;
+            display: grid;
+            place-items: center;
+            border-radius: 17px;
+            background: linear-gradient(145deg, #7bd9ae, #35a77d);
+            color: white;
+            font-size: 26px;
+            box-shadow: 0 6px 15px rgba(56, 169, 130, .2);
+        }
+
+        .brand-name {
+            font-size: 21px;
+            font-weight: 900;
+            color: #276d54;
+            letter-spacing: -.7px;
+        }
+
+        .brand-name span {
+            color: #63a9d1;
+        }
+
+        .brand-caption {
+            font-size: 10px;
+            font-weight: 700;
+            color: #94aaa0;
+            letter-spacing: .8px;
+            margin-top: 2px;
+        }
+
+        .sidebar-label {
+            padding: 12px 13px 10px;
+            color: #9aafa4;
+            font-size: 10px;
+            font-weight: 900;
+            letter-spacing: 1.5px;
+        }
+
+        .sidebar-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .sidebar-nav a {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 13px 14px;
+            border-radius: 15px;
+            color: #6c8880;
+            font-size: 13px;
+            font-weight: 800;
+            text-decoration: none;
+            transition: all .22s ease;
+        }
+
+        .sidebar-nav a:hover {
+            background: #eff9f3;
+            color: var(--green-dark);
+            transform: translateX(3px);
+        }
+
+        .sidebar-nav a.active {
+            background: linear-gradient(110deg, #dff5e9, #eaf8f0);
+            color: #217b60;
+            box-shadow: inset 3px 0 0 #43b687;
+        }
+
+        .nav-icon {
+            width: 25px;
+            height: 25px;
+            display: grid;
+            place-items: center;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .sidebar-bottom {
+            margin-top: auto;
+            padding-top: 25px;
+        }
+
+        .sidebar-user {
+            background: linear-gradient(135deg, #e9f8ef, #edf7fc);
+            border: 1px solid #e0f0e7;
+            padding: 15px;
+            border-radius: 17px;
+            margin-bottom: 13px;
+            overflow-wrap: anywhere;
+        }
+
+        .sidebar-user strong {
+            display: block;
+            font-size: 13px;
+            color: #286b54;
+            font-weight: 900;
+        }
+
+        .sidebar-user small {
+            display: block;
+            margin-top: 4px;
+            font-size: 11px;
+            color: #829c90;
+        }
+
+        .logout-form {
+            width: 100%;
+        }
+
+        .logout-link {
+            width: 100%;
+            display: block;
+            padding: 12px;
+            text-align: center;
+            border-radius: 13px;
+            border: 1px solid #f3dfe1;
+            background: #fff8f8;
+            color: #ad626b;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 900;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .logout-link:hover {
+            background: #ffeded;
+        }
+
+        /* MAIN CONTENT AREA */
+
+        .main-area {
+            margin-left: 265px;
+            min-height: 100vh;
+        }
+
+        /* TOP HEADER */
+
+        .topbar {
+            min-height: 83px;
+            padding: 14px 38px;
+            background: rgba(255, 255, 255, .92);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(12px);
+        }
+
+        .topbar h1 {
+            font-size: 21px;
+            font-weight: 900;
+            color: #28684f;
+        }
+
+        .topbar p {
+            font-size: 12px;
+            color: #8ba097;
+            margin-top: 3px;
+            font-weight: 600;
+        }
+
+        .topbar-user {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #f0f9f4;
+            border: 1px solid #e5f1e9;
+            padding: 9px 15px;
+            border-radius: 30px;
+            color: #4b806b;
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .topbar-avatar {
+            width: 30px;
+            height: 30px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #8edbb7, #6eb8d9);
+            color: white;
+            font-weight: 900;
+        }
+
+        /* PAGE CONTENT */
+
+        .page-container {
+            width: min(1500px, 100%);
+            padding: 32px 38px;
+            margin: 0 auto;
+            min-height: calc(100vh - 150px);
+        }
+
+        .page-heading {
+            margin-bottom: 24px;
+        }
+
+        .page-heading h1 {
+            font-size: 28px;
+            color: #28684f;
+            font-weight: 900;
+            margin-bottom: 6px;
+        }
+
+        .page-heading p {
+            color: #829a90;
+            font-size: 13px;
+        }
+
+        /* DJANGO MESSAGES */
+
+        .messages {
+            margin-bottom: 20px;
+        }
+
+        .message {
+            padding: 14px 17px;
+            border-radius: 14px;
+            margin-bottom: 9px;
+            background: #e5f8ed;
+            border: 1px solid #d4efdf;
+            color: #28724f;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        /* COMMON CARD STYLE */
+
+        .card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 22px;
+            box-shadow: var(--shadow);
+        }
+
+        /* FOOTER */
+
+        .site-footer {
+            padding: 20px 35px;
+            text-align: center;
+            color: #9aada3;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        :focus-visible {
+            outline: 3px solid #65b6df;
+            outline-offset: 3px;
+        }
+
+        /* MOBILE MENU */
+
+        .mobile-menu {
+            display: none;
+            border: none;
+            background: #e7f7ef;
+            color: #217b60;
+            font-size: 21px;
+            border-radius: 11px;
+            padding: 8px 12px;
+            cursor: pointer;
+        }
+
+        .sidebar-overlay {
+            display: none;
+        }
+
+        @media(max-width: 1000px) {
+            .sidebar {
+                transform: translateX(-100%);
+            }
+
+            .sidebar.open {
+                transform: translateX(0);
+            }
+
+            .main-area {
+                margin-left: 0;
+            }
+
+            .mobile-menu {
+                display: block;
+            }
+
+            .sidebar-overlay.show {
+                display: block;
+                position: fixed;
+                inset: 0;
+                background: rgba(24, 65, 48, .25);
+                z-index: 900;
+            }
+
+            .topbar {
+                padding: 13px 22px;
+            }
+
+            .page-container {
+                padding: 25px 22px;
+            }
+        }
+
+        @media(max-width: 560px) {
+            .topbar-user {
+                display: none;
+            }
+
+            .topbar h1 {
+                font-size: 18px;
+            }
+
+            .page-container {
+                padding: 20px 14px;
+            }
+
+            .page-heading h1 {
+                font-size: 23px;
+            }
+        }
+
+        {% block extra_css %}{% endblock %}
+    </style>
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    {% if user.is_authenticated %}
+
+    <aside class="sidebar" id="sidebar">
+
+        <a href="{% url 'progress_tracking:ai_dashboard' %}" class="brand">
+            <span class="brand-icon">✿</span>
+            <span>
+                <span class="brand-name">MindBloom <span>AI</span></span>
+                <span class="brand-caption">EVERY MEMORY MATTERS</span>
+            </span>
+        </a>
+
+        <div class="sidebar-label">YOUR SPACE</div>
+
+        <nav class="sidebar-nav">
+
+            <a href="{% url 'progress_tracking:ai_dashboard' %}"
+               class="{% if request.path == '/ai-dashboard/' or request.path == '/dashboard/' %}active{% endif %}">
+                <span class="nav-icon">▦</span>
+                Dashboard
+            </a>
+
+            <a href="{% url 'integration:cognitive_games' %}"
+               class="{% if '/integration/games/' in request.path %}active{% endif %}">
+                <span class="nav-icon">🧩</span>
+                Brain Games
+            </a>
+
+            <a href="{% url 'ai_engine:performance_assistant' %}"
+               class="{% if '/ai/assistant/' in request.path %}active{% endif %}">
+                <span class="nav-icon">🤖</span>
+                AI Performance Assistant
+            </a>
+
+            <a href="{% url 'reminders:reminder_dashboard' %}"
+               class="{% if '/reminders/' in request.path %}active{% endif %}">
+                <span class="nav-icon">🌷</span>
+                Daily Reminders
+            </a>
+
+            <a href="{% url 'caregiver:caregiver_dashboard' %}"
+               class="{% if '/caregiver/' in request.path %}active{% endif %}">
+                <span class="nav-icon">💚</span>
+                Caregiver Support
+            </a>
+
+            <a href="{% url 'edit_profile' %}"
+               class="{% if '/profile/edit/' in request.path %}active{% endif %}">
+                <span class="nav-icon">👤</span>
+                My Profile
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="sidebar-user">
+                <strong>🌿 {{ user.get_full_name|default:user.username }}</strong>
+                <small>Welcome to your MindBloom space</small>
+            </div>
+
+            <form method="post" action="{% url 'logout' %}" class="logout-form">
+                {% csrf_token %}
+                <button type="submit" class="logout-link">↪ Logout</button>
+            </form>
+
+        </div>
+
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+
+    {% endif %}
+
+    <main class="main-area">
+
+        {% if user.is_authenticated %}
+
+        <header class="topbar">
+
+            <div style="display:flex;align-items:center;gap:14px;">
+                <button class="mobile-menu"
+                        onclick="toggleSidebar()"
+                        aria-label="Open navigation">
+                    ☰
+                </button>
+
+                <div>
+                    <h1>{% block page_heading %}MindBloom AI{% endblock %}</h1>
+                    <p>A little progress every day makes a big difference 🌱</p>
+                </div>
+            </div>
+
+            <div class="topbar-user">
+                <span class="topbar-avatar">{{ user.username|first|upper }}</span>
+                Welcome, {{ user.username }}
+            </div>
+
+        </header>
+
+        {% endif %}
+
+        <div class="page-container">
+
+            {% if messages %}
+                <div class="messages">
+                    {% for message in messages %}
+                        <div class="message">{{ message }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            {% block content %}{% endblock %}
+
+        </div>
+
+        <footer class="site-footer">
+            MindBloom AI · Every Memory Matters 🌿
+        </footer>
+
+    </main>
+
+</div>
+
+<script>
+function toggleSidebar() {
+    const sidebar = document.getElementById("sidebar");
+    const overlay = document.getElementById("sidebarOverlay");
+
+    if (sidebar) {
+        sidebar.classList.toggle("open");
+
+        if (overlay) {
+            overlay.classList.toggle("show");
+        }
+    }
+}
+</script>
+
+{% block extra_js %}{% endblock %}
+
+</body>
+</html>

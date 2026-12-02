@@ -1,0 +1,891 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}MindBloom AI | Dashboard{% endblock %}
+{% block page_heading %}My Dashboard{% endblock %}
+
+{% block content %}
+
+<style>
+.dashboard-page {
+    color: #254b43;
+    padding: 8px 3px 35px;
+}
+
+.dashboard-page * {
+    box-sizing: border-box;
+}
+
+/* WELCOME BANNER */
+
+.welcome-banner {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 210px;
+    padding: 35px 40px;
+    border-radius: 24px;
+    background: linear-gradient(115deg, #d8f3e4, #e9f8ef, #dff3e9);
+    color: #245d48;
+    margin-bottom: 30px;
+    border: 1px solid #ccebd9;
+    box-shadow: 0 10px 28px rgba(47, 112, 82, .07);
+}
+
+.welcome-banner:after {
+    content: "";
+    position: absolute;
+    width: 260px;
+    height: 260px;
+    border-radius: 50%;
+    background: rgba(255,255,255,.35);
+    right: 90px;
+    top: -130px;
+}
+
+.welcome-content {
+    position: relative;
+    z-index: 1;
+}
+
+.welcome-label {
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    color: #579779;
+}
+
+.welcome-banner h1 {
+    font-size: 30px;
+    margin: 13px 0;
+    color: #245d48;
+    font-weight: 900;
+}
+
+.welcome-banner p {
+    color: #547d69;
+    line-height: 1.8;
+    max-width: 620px;
+    font-size: 14px;
+}
+
+.welcome-icon {
+    font-size: 85px;
+    padding: 15px 30px;
+    position: relative;
+    z-index: 1;
+}
+
+/* SECTION HEADINGS */
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 30px 0 17px;
+}
+
+.section-heading h2 {
+    font-size: 21px;
+    color: #28684f;
+    margin: 0 0 5px;
+    font-weight: 900;
+}
+
+.section-heading p {
+    font-size: 13px;
+    color: #849992;
+    margin: 0;
+}
+
+/* PERFORMANCE CARDS */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 17px;
+}
+
+.stat-card {
+    background: white;
+    padding: 21px;
+    min-height: 130px;
+    border-radius: 19px;
+    border: 1px solid #e1f0e7;
+    box-shadow: 0 5px 18px rgba(47, 112, 82, .045);
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    transition: transform .2s, box-shadow .2s;
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 23px rgba(47, 112, 82, .09);
+}
+
+.stat-icon {
+    width: 54px;
+    height: 54px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    flex-shrink: 0;
+    background: #e6f7ed;
+}
+
+.icon-purple,
+.icon-orange,
+.icon-green,
+.icon-blue {
+    background: #e6f7ed;
+}
+
+.stat-info p {
+    font-size: 12px;
+    color: #82978c;
+    margin: 0 0 8px;
+}
+
+.stat-info h3 {
+    font-size: 25px;
+    color: #267553;
+    margin: 0;
+    font-weight: 900;
+}
+
+/* GENERAL PANELS */
+
+.dashboard-panel {
+    background: white;
+    border: 1px solid #e1f0e7;
+    border-radius: 20px;
+    padding: 24px;
+    box-shadow: 0 5px 18px rgba(47, 112, 82, .045);
+}
+
+.panel-title {
+    font-size: 17px;
+    color: #28684f;
+    font-weight: 900;
+    margin: 0 0 7px;
+}
+
+.panel-subtitle {
+    font-size: 12px;
+    color: #91a299;
+    margin-bottom: 20px;
+}
+
+/* QUICK ACTIONS */
+
+.quick-actions {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.action-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 20px;
+    background: white;
+    border: 1px solid #e1f0e7;
+    border-radius: 18px;
+    text-decoration: none;
+    color: #28684f;
+    transition: .2s;
+}
+
+.action-card:hover {
+    transform: translateY(-3px);
+    border-color: #a8ddbd;
+    box-shadow: 0 8px 20px rgba(47, 112, 82, .07);
+    background: #fbfefc;
+}
+
+.action-icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 15px;
+    background: #e6f7ed;
+    font-size: 23px;
+    flex-shrink: 0;
+}
+
+.action-card h4 {
+    margin: 0 0 5px;
+    font-size: 14px;
+    color: #28684f;
+}
+
+.action-card p {
+    margin: 0;
+    color: #91a299;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+/* PROGRESS TRACKING */
+
+.progress-details {
+    background: white;
+    border: 1px solid #e1f0e7;
+    border-radius: 19px;
+    box-shadow: 0 5px 18px rgba(47, 112, 82, .045);
+    overflow: hidden;
+}
+
+.progress-details summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 22px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #28684f;
+    font-weight: 900;
+}
+
+.progress-details summary::-webkit-details-marker {
+    display: none;
+}
+
+.progress-details summary:after {
+    content: "+";
+    font-size: 24px;
+    color: #38a982;
+}
+
+.progress-details[open] summary:after {
+    content: "−";
+}
+
+.progress-summary-text small {
+    display: block;
+    color: #91a299;
+    font-size: 12px;
+    font-weight: 600;
+    margin-top: 5px;
+}
+
+.progress-content {
+    padding: 5px 25px 25px;
+    border-top: 1px solid #edf4ef;
+}
+
+.progress-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    padding-top: 23px;
+}
+
+.progress-item {
+    margin-bottom: 23px;
+}
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 9px;
+    color: #668075;
+    font-size: 13px;
+}
+
+.progress-info strong {
+    color: #27865f;
+}
+
+.progress-track {
+    height: 10px;
+    background: #eaf4ed;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    border-radius: 20px;
+    background: linear-gradient(90deg, #42ae7d, #91d7ad);
+}
+
+.progress-note {
+    background: #eff9f2;
+    border: 1px solid #e0f0e5;
+    border-radius: 16px;
+    padding: 20px;
+    color: #587a68;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.progress-note strong {
+    color: #267553;
+}
+
+/* PERFORMANCE CHART */
+
+.chart-panel {
+    min-height: 350px;
+}
+
+.chart-container {
+    height: 270px;
+    position: relative;
+}
+
+.empty-message {
+    color: #91a299;
+    font-size: 13px;
+    padding: 20px 0;
+    line-height: 1.7;
+}
+
+/* COGNITIVE HIGHLIGHTS */
+
+.insight-item {
+    display: flex;
+    gap: 12px;
+    padding: 14px 0;
+    border-bottom: 1px solid #edf4ef;
+    color: #668075;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.insight-item:last-child {
+    border-bottom: none;
+}
+
+.insight-icon {
+    color: #38a982;
+    font-size: 17px;
+}
+
+/* AI ASSISTANT BANNER */
+
+.ai-assistant-banner {
+    background: linear-gradient(115deg, #d9f3e4, #eaf8ef);
+    color: #28684f;
+    padding: 30px;
+    border-radius: 20px;
+    border: 1px solid #cfead9;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    box-shadow: 0 8px 22px rgba(47, 112, 82, .07);
+}
+
+.ai-assistant-banner h3 {
+    color: #28684f;
+    font-size: 21px;
+    margin: 0 0 12px;
+    font-weight: 900;
+}
+
+.ai-assistant-banner p {
+    color: #5c806b;
+    font-size: 14px;
+    line-height: 1.8;
+    max-width: 650px;
+    margin: 0;
+}
+
+.ai-assistant-button {
+    display: inline-block;
+    background: #38a982;
+    color: white;
+    padding: 14px 22px;
+    border-radius: 13px;
+    text-decoration: none;
+    font-weight: 900;
+    font-size: 13px;
+    transition: .2s;
+    white-space: nowrap;
+}
+
+.ai-assistant-button:hover {
+    background: #217b60;
+    transform: translateY(-2px);
+}
+
+/* FOOTER */
+
+.dashboard-footer {
+    text-align: center;
+    padding: 25px 10px 5px;
+    color: #9aada3;
+    font-size: 11px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 1050px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .quick-actions {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media(max-width: 700px) {
+    .welcome-banner {
+        padding: 27px;
+    }
+
+    .welcome-banner h1 {
+        font-size: 23px;
+    }
+
+    .welcome-icon {
+        display: none;
+    }
+
+    .stats-grid,
+    .quick-actions,
+    .progress-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-panel {
+        padding: 18px;
+    }
+
+    .progress-details summary {
+        padding: 18px;
+    }
+
+    .progress-content {
+        padding: 5px 18px 20px;
+    }
+
+    .ai-assistant-banner {
+        padding: 23px;
+    }
+}
+</style>
+
+
+<div class="dashboard-page">
+
+    <!-- WELCOME BANNER -->
+
+    <section class="welcome-banner">
+
+        <div class="welcome-content">
+
+            <span class="welcome-label">
+                YOUR PERSONAL WELLNESS SPACE
+            </span>
+
+            <h1>Welcome to MindBloom AI! 👋</h1>
+
+            <p>
+                Your personal space to explore cognitive games,
+                monitor your performance and discover insights
+                based on your recorded activities.
+            </p>
+
+        </div>
+
+        <div class="welcome-icon">🧠</div>
+
+    </section>
+
+
+    <!-- PERFORMANCE OVERVIEW -->
+
+    <div class="section-heading">
+        <div>
+            <h2>Performance Overview</h2>
+            <p>A quick summary of your recorded game activity</p>
+        </div>
+    </div>
+
+    <section class="stats-grid">
+
+        <div class="stat-card">
+            <div class="stat-icon icon-purple">🎮</div>
+            <div class="stat-info">
+                <p>Total Games Played</p>
+                <h3>{{ performance.total_games }}</h3>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon icon-orange">🏆</div>
+            <div class="stat-info">
+                <p>Average Score</p>
+                <h3>{{ performance.average_score }}</h3>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon icon-green">🎯</div>
+            <div class="stat-info">
+                <p>Average Accuracy</p>
+                <h3>{{ performance.average_accuracy }}%</h3>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon icon-blue">⏱️</div>
+            <div class="stat-info">
+                <p>Average Completion Time</p>
+                <h3>{{ performance.average_time }}s</h3>
+            </div>
+        </div>
+
+    </section>
+
+
+    <!-- QUICK ACTIONS -->
+
+    <div class="section-heading">
+        <div>
+            <h2>Quick Actions</h2>
+            <p>Continue exploring your MindBloom AI platform</p>
+        </div>
+    </div>
+
+    <section class="quick-actions">
+
+        <a href="{% url 'integration:cognitive_games' %}"
+           class="action-card">
+            <div class="action-icon">🎮</div>
+            <div>
+                <h4>Play Cognitive Games</h4>
+                <p>Explore your available brain games</p>
+            </div>
+        </a>
+
+        <a href="{% url 'ai_engine:performance_assistant' %}"
+           class="action-card">
+            <div class="action-icon">🤖</div>
+            <div>
+                <h4>AI Performance Assistant</h4>
+                <p>Ask questions about your performance</p>
+            </div>
+        </a>
+
+        <a href="{% url 'reminders:reminder_dashboard' %}"
+           class="action-card">
+            <div class="action-icon">🌷</div>
+            <div>
+                <h4>Daily Reminders</h4>
+                <p>View and manage your reminders</p>
+            </div>
+        </a>
+
+    </section>
+
+
+    <!-- PROGRESS TRACKING -->
+
+    <div class="section-heading">
+        <div>
+            <h2>Progress Tracking</h2>
+            <p>Open this section to view your performance indicators</p>
+        </div>
+    </div>
+
+    <details class="progress-details">
+
+        <summary>
+            <span class="progress-summary-text">
+                📈 View My Progress
+                <small>Your score, accuracy and activity overview</small>
+            </span>
+        </summary>
+
+        <div class="progress-content">
+
+            <div class="progress-layout">
+
+                <div>
+
+                    <div class="progress-item">
+                        <div class="progress-info">
+                            <span>Average Score</span>
+                            <strong>{{ performance.average_score }}%</strong>
+                        </div>
+
+                        <div class="progress-track">
+                            <div class="progress-fill"
+                                 style="width: {{ performance.average_score }}%;">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="progress-item">
+                        <div class="progress-info">
+                            <span>Average Accuracy</span>
+                            <strong>{{ performance.average_accuracy }}%</strong>
+                        </div>
+
+                        <div class="progress-track">
+                            <div class="progress-fill"
+                                 style="width: {{ performance.average_accuracy }}%;">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="progress-item">
+                        <div class="progress-info">
+                            <span>Game Records</span>
+                            <strong>{{ performance.total_games }}</strong>
+                        </div>
+
+                        <div class="progress-track">
+                            <div class="progress-fill"
+                                 style="width: {% if performance.total_games %}100{% else %}0{% endif %}%;">
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="progress-note">
+                    <strong>🧠 Your Cognitive Progress</strong>
+
+                    <p>
+                        This overview is calculated from your recorded
+                        cognitive game results.
+                    </p>
+
+                    <p>
+                        Total recorded games:
+                        <strong>{{ performance.total_games }}</strong>
+                    </p>
+
+                    <p>
+                        Average score:
+                        <strong>{{ performance.average_score }}</strong>
+                    </p>
+
+                    <p>
+                        Average accuracy:
+                        <strong>{{ performance.average_accuracy }}%</strong>
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </details>
+
+
+    <!-- GAME PERFORMANCE ANALYSIS -->
+
+    <div class="section-heading">
+        <div>
+            <h2>Game Performance Analysis</h2>
+            <p>Compare your average scores across cognitive games</p>
+        </div>
+    </div>
+
+    <section class="dashboard-panel chart-panel">
+
+        <h3 class="panel-title">Your Game Performance</h3>
+
+        <p class="panel-subtitle">
+            Average score for each recorded cognitive game
+        </p>
+
+        <div class="chart-container">
+
+            <canvas id="performanceChart"></canvas>
+
+            <p id="emptyChartMessage"
+               class="empty-message"
+               hidden>
+                No game records available yet. Play a cognitive game
+                to see your performance chart here.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- COGNITIVE HIGHLIGHTS -->
+
+    <div class="section-heading">
+        <div>
+            <h2>🧠 Cognitive Highlights</h2>
+            <p>A quick overview of your recorded performance</p>
+        </div>
+    </div>
+
+    <section class="dashboard-panel">
+
+        <h3 class="panel-title">Your Performance Insights</h3>
+
+        <p class="panel-subtitle">
+            A summary generated from your recorded game results
+        </p>
+
+        {% for insight in performance.insights %}
+            <div class="insight-item">
+                <span class="insight-icon">✦</span>
+                <span>{{ insight }}</span>
+            </div>
+        {% empty %}
+            <p class="empty-message">
+                Play cognitive games to generate your performance insights.
+            </p>
+        {% endfor %}
+
+    </section>
+
+
+    <!-- AI PERFORMANCE ASSISTANT -->
+
+    <div class="section-heading">
+        <div>
+            <h2>🤖 AI Performance Assistant</h2>
+            <p>Your personalized cognitive performance guide</p>
+        </div>
+    </div>
+
+    <section class="ai-assistant-banner">
+
+        <div>
+            <h3>Your Personal AI Performance Guide 🧠</h3>
+
+            <p>
+                Discover your best-performing games, understand your
+                scores and accuracy, explore suggested difficulty levels
+                and receive personalized practice recommendations.
+                Ask questions and explore guidance based on your
+                recorded game performance.
+            </p>
+        </div>
+
+        <a href="{% url 'ai_engine:performance_assistant' %}"
+           class="ai-assistant-button">
+            Open AI Assistant →
+        </a>
+
+    </section>
+
+
+    <div class="dashboard-footer">
+        MindBloom AI · Every Memory Matters 🌿
+    </div>
+
+</div>
+
+
+<!-- CHART DATA -->
+
+{{ performance.game_analysis|json_script:"game-analysis-data" }}
+
+
+<!-- CHART.JS -->
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const dataElement = document.getElementById("game-analysis-data");
+    const canvas = document.getElementById("performanceChart");
+    const emptyMessage = document.getElementById("emptyChartMessage");
+
+    if (!dataElement || !canvas || !emptyMessage) {
+        return;
+    }
+
+    const gameData = JSON.parse(dataElement.textContent || "{}");
+
+    const labels = Object.keys(gameData);
+    const scores = Object.values(gameData);
+
+    if (labels.length === 0) {
+        canvas.hidden = true;
+        emptyMessage.hidden = false;
+        return;
+    }
+
+    new Chart(canvas, {
+        type: "bar",
+
+        data: {
+            labels: labels,
+
+            datasets: [{
+                label: "Average Score",
+                data: scores,
+
+                backgroundColor: [
+                    "#38a982",
+                    "#65bd91",
+                    "#8bd0a8",
+                    "#a9dfbc"
+                ],
+
+                borderColor: "#2d956d",
+                borderWidth: 1,
+                borderRadius: 10,
+                maxBarThickness: 65
+            }]
+        },
+
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+
+            plugins: {
+                legend: {
+                    display: false
+                }
+            },
+
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    max: 100,
+
+                    ticks: {
+                        stepSize: 20,
+                        color: "#718c7e"
+                    },
+
+                    grid: {
+                        color: "#edf4ef"
+                    }
+                },
+
+                x: {
+                    ticks: {
+                        color: "#718c7e"
+                    },
+
+                    grid: {
+                        display: false
+                    }
+                }
+            }
+        }
+    });
+
+});
+</script>
+
+{% endblock %}

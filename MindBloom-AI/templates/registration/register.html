@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create Account | MindBloom AI</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: 'Inter', sans-serif;
+            background: #edf8f2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 35px 20px;
+            overflow-x: hidden;
+        }
+
+        .register-container {
+            width: 100%;
+            max-width: 1100px;
+            min-height: 650px;
+            display: grid;
+            grid-template-columns: 0.9fr 1.1fr;
+            background: #ffffff;
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 25px 70px rgba(45, 111, 82, 0.12);
+        }
+
+        /* LEFT DESIGN PANEL */
+
+        .visual-panel {
+            position: relative;
+            overflow: hidden;
+            padding: 50px 45px;
+            background: linear-gradient(150deg, #bcebd5, #8bd8b5, #65bd96);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .brand {
+            color: #245c49;
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .brand span {
+            color: white;
+        }
+
+        .visual-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .brain-circle {
+            width: 190px;
+            height: 190px;
+            background: rgba(255,255,255,0.45);
+            border: 2px solid rgba(255,255,255,0.65);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 95px;
+            margin: 0 auto 35px;
+            box-shadow: 0 15px 40px rgba(44, 120, 86, 0.12);
+        }
+
+        .visual-content h1 {
+            color: #245c49;
+            font-size: 34px;
+            line-height: 1.3;
+            margin-bottom: 18px;
+        }
+
+        .visual-content p {
+            color: #386e59;
+            font-size: 14px;
+            line-height: 1.9;
+        }
+
+        .feature-list {
+            margin-top: 28px;
+            display: grid;
+            gap: 13px;
+        }
+
+        .feature {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #285d49;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .feature-icon {
+            width: 29px;
+            height: 29px;
+            border-radius: 9px;
+            background: rgba(255,255,255,0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .visual-footer {
+            color: #386e59;
+            font-size: 12px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .circle-decoration {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.14);
+        }
+
+        .circle-one {
+            width: 250px;
+            height: 250px;
+            right: -110px;
+            top: 80px;
+        }
+
+        .circle-two {
+            width: 180px;
+            height: 180px;
+            left: -90px;
+            bottom: 70px;
+        }
+
+        /* RIGHT REGISTRATION PANEL */
+
+        .form-panel {
+            padding: 55px 65px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .form-label {
+            display: inline-block;
+            width: fit-content;
+            padding: 8px 15px;
+            border-radius: 30px;
+            background: #e8f7ee;
+            color: #398366;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+        }
+
+        .form-panel h2 {
+            color: #285b49;
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .form-subtitle {
+            color: #84998e;
+            font-size: 13px;
+            line-height: 1.7;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 19px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #426b5b;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 9px;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 17px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 15px 15px 15px 45px;
+            border: 1px solid #dcece2;
+            border-radius: 12px;
+            background: #fbfefc;
+            color: #315b50;
+            font-family: inherit;
+            font-size: 13px;
+            outline: none;
+            transition: 0.2s;
+        }
+
+        .form-group input:focus {
+            border-color: #65bd96;
+            box-shadow: 0 0 0 4px rgba(101,189,150,0.13);
+            background: white;
+        }
+
+        .form-group input::placeholder {
+            color: #a5b7ad;
+        }
+
+        .password-note {
+            color: #94a69b;
+            font-size: 11px;
+            margin-top: 7px;
+            line-height: 1.5;
+        }
+
+        .register-button {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #48a982, #70c6a1);
+            color: white;
+            font-size: 14px;
+            font-weight: 800;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: 0.2s;
+        }
+
+        .register-button:hover {
+            background: #328b69;
+            transform: translateY(-2px);
+            box-shadow: 0 9px 22px rgba(72,169,130,0.22);
+        }
+
+        .errors {
+            background: #fff0ef;
+            border: 1px solid #f6d3cf;
+            color: #b42318;
+            padding: 13px;
+            border-radius: 10px;
+            font-size: 12px;
+            margin-bottom: 20px;
+            line-height: 1.7;
+        }
+
+        .errors ul {
+            padding-left: 18px;
+        }
+
+        .login-link {
+            text-align: center;
+            color: #84998e;
+            font-size: 12px;
+            margin-top: 25px;
+        }
+
+        .login-link a {
+            color: #328b69;
+            font-weight: 800;
+            text-decoration: none;
+        }
+
+        .login-link a:hover {
+            text-decoration: underline;
+        }
+
+        .bottom-note {
+            text-align: center;
+            color: #a0b0a6;
+            font-size: 10px;
+            margin-top: 30px;
+        }
+
+        @media(max-width: 800px) {
+            .register-container {
+                grid-template-columns: 1fr;
+                max-width: 520px;
+            }
+
+            .visual-panel {
+                padding: 30px;
+            }
+
+            .visual-content {
+                margin-top: 40px;
+            }
+
+            .visual-content h1 {
+                font-size: 27px;
+            }
+
+            .brain-circle {
+                width: 130px;
+                height: 130px;
+                font-size: 65px;
+            }
+
+            .visual-footer {
+                margin-top: 35px;
+            }
+
+            .form-panel {
+                padding: 40px 30px;
+            }
+        }
+
+        @media(max-width: 400px) {
+            .form-panel {
+                padding: 30px 20px;
+            }
+
+            .visual-panel {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="register-container">
+
+    <!-- LEFT VISUAL PANEL -->
+
+    <section class="visual-panel">
+
+        <div class="circle-decoration circle-one"></div>
+        <div class="circle-decoration circle-two"></div>
+
+        <div class="brand">
+            MindBloom <span>AI</span>
+        </div>
+
+        <div class="visual-content">
+
+            <div class="brain-circle">
+                🧠
+            </div>
+
+            <h1>Grow Your Mind. Discover Your Potential.</h1>
+
+            <p>
+                Begin your cognitive wellness journey with
+                interactive brain games, progress tracking
+                and personalized learning experiences.
+            </p>
+
+            <div class="feature-list">
+
+                <div class="feature">
+                    <span class="feature-icon">🎮</span>
+                    Interactive Brain Games
+                </div>
+
+                <div class="feature">
+                    <span class="feature-icon">📊</span>
+                    Personal Progress Tracking
+                </div>
+
+                <div class="feature">
+                    <span class="feature-icon">🌱</span>
+                    Cognitive Wellness Support
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="visual-footer">
+            Every Memory Matters 💚
+        </div>
+
+    </section>
+
+
+    <!-- RIGHT REGISTRATION FORM -->
+
+    <section class="form-panel">
+
+        <div class="form-label">
+            JOIN MINDBLOOM AI
+        </div>
+
+        <h2>Create Your Account</h2>
+
+        <p class="form-subtitle">
+            Create your account and start exploring
+            your cognitive wellness journey.
+        </p>
+
+        {% if form.errors %}
+            <div class="errors">
+                <strong>Please correct the following:</strong>
+                {{ form.errors }}
+            </div>
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="form-group">
+
+                <label for="id_username">Username</label>
+
+                <div class="input-wrapper">
+                    <span class="input-icon">👤</span>
+
+                    <input
+                        type="text"
+                        name="username"
+                        id="id_username"
+                        placeholder="Choose a username"
+                        value="{{ form.username.value|default:'' }}"
+                        autocomplete="username"
+                        required
+                    >
+                </div>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="id_password1">Create Password</label>
+
+                <div class="input-wrapper">
+                    <span class="input-icon">🔒</span>
+
+                    <input
+                        type="password"
+                        name="password1"
+                        id="id_password1"
+                        placeholder="Create a password"
+                        autocomplete="new-password"
+                        required
+                    >
+                </div>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="id_password2">Confirm Password</label>
+
+                <div class="input-wrapper">
+                    <span class="input-icon">✓</span>
+
+                    <input
+                        type="password"
+                        name="password2"
+                        id="id_password2"
+                        placeholder="Enter your password again"
+                        autocomplete="new-password"
+                        required
+                    >
+                </div>
+
+                <p class="password-note">
+                    Choose a secure password that you can remember.
+                </p>
+
+            </div>
+
+            <button type="submit" class="register-button">
+                Create Account →
+            </button>
+
+        </form>
+
+        <div class="login-link">
+            Already have an account?
+            <a href="{% url 'login' %}">Sign In</a>
+        </div>
+
+        <div class="bottom-note">
+            MindBloom AI · Every Memory Matters
+        </div>
+
+    </section>
+
+</div>
+
+</body>
+</html>

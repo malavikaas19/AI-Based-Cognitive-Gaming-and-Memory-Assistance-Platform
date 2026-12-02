@@ -1,0 +1,716 @@
+{% extends 'base.html' %}
+
+{% block title %}Brain Games | MindBloom AI{% endblock %}
+{% block page_heading %}Brain Games{% endblock %}
+
+{% block content %}
+
+<style>
+.games-page {
+    max-width: 1100px;
+    margin: 0 auto;
+    color: #263b35;
+}
+
+.games-hero {
+    background: linear-gradient(120deg, #dff5e9, #e9f4fc);
+    padding: 32px;
+    border-radius: 20px;
+    margin-bottom: 25px;
+}
+
+.games-hero h1 {
+    color: #236c51;
+    margin: 0 0 10px;
+    font-size: 28px;
+}
+
+.games-hero p {
+    color: #647d70;
+    line-height: 1.7;
+    margin: 0;
+}
+
+.games-back {
+    display: inline-block;
+    color: #176b50;
+    background: #e9f8f0;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 11px 17px;
+    border: 1px solid #d5ebdf;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.games-back:hover {
+    background: #26966f;
+    color: white;
+}
+
+.games-page .game-card {
+    background: white;
+    border: 1px solid #e4f0e8;
+    border-radius: 20px;
+    padding: 32px;
+    margin-bottom: 22px;
+    box-shadow: 0 5px 22px rgba(35, 100, 70, 0.07);
+    text-align: center;
+}
+
+.games-page .game-card h2 {
+    color: #286e53;
+    margin-bottom: 18px;
+}
+
+.games-page .description {
+    color: #71847c;
+    margin-bottom: 22px;
+    line-height: 1.7;
+}
+
+#score {
+    display: inline-block;
+    color: #176b50;
+    background: #e9f8f0;
+    font-size: 18px;
+    font-weight: bold;
+    margin: 15px 0 25px;
+    padding: 12px 24px;
+    border-radius: 30px;
+}
+
+.games-page button {
+    background: #26966f;
+    color: white;
+    border: none;
+    border-radius: 11px;
+    padding: 13px 22px;
+    margin: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.games-page button:hover {
+    background: #176b50;
+    transform: translateY(-2px);
+}
+
+.games-page button:focus-visible,
+.games-page a:focus-visible {
+    outline: 3px solid #8ccfb0;
+    outline-offset: 3px;
+}
+
+#home > button {
+    min-width: 190px;
+    min-height: 55px;
+}
+
+#home > button:nth-of-type(2) {
+    background: #4b91bd;
+}
+
+#home > button:nth-of-type(3) {
+    background: #8c78c6;
+}
+
+#home > button:nth-of-type(4) {
+    background: #d69a43;
+}
+
+#gameArea {
+    display: none;
+}
+
+#gameTitle {
+    color: #286e53;
+    margin-bottom: 18px;
+    font-size: 26px;
+}
+
+#question {
+    color: #64776e;
+    font-size: 17px;
+    line-height: 1.6;
+    margin: 20px 0;
+}
+
+#message {
+    color: #176b50;
+    font-weight: bold;
+    min-height: 28px;
+    margin: 15px 0;
+}
+
+#gameContent {
+    margin: 25px 0;
+    line-height: 1.7;
+}
+
+#gameContent h2 {
+    color: #347b5c;
+    font-size: 28px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(55px, 1fr));
+    gap: 12px;
+    max-width: 430px;
+    margin: 20px auto;
+}
+
+.games-page .memory-card {
+    height: 85px;
+    font-size: 28px;
+    padding: 5px;
+    margin: 0;
+    background: #74b99a;
+}
+
+.games-page .memory-card:hover {
+    background: #399875;
+}
+
+.games-page .memory-card.matched {
+    background: #247b58;
+    opacity: 0.8;
+}
+
+.answer-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 20px;
+}
+
+.answer-buttons button {
+    min-width: 105px;
+}
+
+.game-controls {
+    margin-top: 25px;
+    border-top: 1px solid #edf3ef;
+    padding-top: 18px;
+}
+
+.game-controls button:first-child {
+    background: #78958a;
+}
+
+.game-controls button:last-child {
+    background: #26966f;
+}
+
+#gameContent h3 {
+    color: #176b50;
+    font-size: 25px;
+    margin: 15px 0;
+}
+
+#gameContent p {
+    color: #64776e;
+    margin: 8px 0;
+}
+
+@media(max-width: 600px) {
+    .games-hero {
+        padding: 22px;
+    }
+
+    .games-page .game-card {
+        padding: 22px 12px;
+    }
+
+    .cards {
+        gap: 7px;
+    }
+
+    .games-page .memory-card {
+        height: 65px;
+        font-size: 23px;
+    }
+
+    .games-page button {
+        padding: 11px 14px;
+        font-size: 14px;
+    }
+
+    #home > button {
+        width: 100%;
+        margin: 6px 0;
+    }
+}
+</style>
+
+<div class="games-page">
+
+    <a href="{% url 'progress_tracking:ai_dashboard' %}"
+       class="games-back">
+        ← Back to Dashboard
+    </a>
+
+    <header class="games-hero">
+        <h1>🌿 Brain Games</h1>
+        <p>
+            Explore fun activities to practise memory, attention
+            and recognition skills.
+        </p>
+    </header>
+
+    <section id="home" class="game-card">
+
+        <h2>Choose a Cognitive Game</h2>
+
+        <p class="description">
+            Explore these activities to practise memory,
+            attention and recognition skills.
+        </p>
+
+        <p id="score">Your Score: 0</p>
+
+        <div>
+            <button onclick="startGame('memory')">
+                Memory Matching
+            </button>
+
+            <button onclick="startGame('number')">
+                Number Sequence
+            </button>
+
+            <button onclick="startGame('picture')">
+                Picture Recognition
+            </button>
+
+            <button onclick="startGame('color')">
+                Color Recognition
+            </button>
+        </div>
+
+    </section>
+
+    <section id="gameArea" class="game-card">
+
+        <h2 id="gameTitle"></h2>
+
+        <p id="question"></p>
+
+        <div id="gameContent"></div>
+
+        <p id="message" aria-live="polite"></p>
+
+        <div class="game-controls">
+
+            <button onclick="goHome()">
+                Back to Games
+            </button>
+
+            <button onclick="restartGame()">
+                Play Again
+            </button>
+
+        </div>
+
+    </section>
+
+</div>
+
+{% endblock %}
+
+
+{% block extra_js %}
+
+<script>
+let score = 0;
+let currentGame = "";
+let attempts = 0;
+let correctAnswers = 0;
+let completed = false;
+
+let memoryCards = [];
+let firstCard = null;
+let lockBoard = false;
+let memoryMatches = 0;
+
+let numberIndex = 0;
+let pictureIndex = 0;
+let colorIndex = 0;
+
+const pictures = [
+    { symbol: "🍎", answers: ["Apple", "Car", "House"], correct: "Apple" },
+    { symbol: "🐶", answers: ["Cat", "Dog", "Bird"], correct: "Dog" },
+    { symbol: "☀️", answers: ["Sun", "Moon", "Star"], correct: "Sun" },
+    { symbol: "🚗", answers: ["Bus", "Car", "Train"], correct: "Car" }
+];
+
+const colors = [
+    { name: "Red", value: "#e53935" },
+    { name: "Blue", value: "#2878d0" },
+    { name: "Green", value: "#2e9d50" },
+    { name: "Yellow", value: "#e8b923" }
+];
+
+const numberQuestions = [
+    { sequence: "2, 4, 6, 8, ?", answer: "10", options: ["9", "10", "12"] },
+    { sequence: "5, 10, 15, 20, ?", answer: "25", options: ["22", "25", "30"] },
+    { sequence: "1, 3, 5, 7, ?", answer: "9", options: ["8", "9", "11"] },
+    { sequence: "10, 20, 30, 40, ?", answer: "50", options: ["45", "50", "60"] }
+];
+
+function updateScore() {
+    document.getElementById("score").innerText =
+        "Your Score: " + score;
+}
+
+function startGame(game) {
+    currentGame = game;
+    score = 0;
+    attempts = 0;
+    correctAnswers = 0;
+    completed = false;
+
+    document.getElementById("home").style.display = "none";
+    document.getElementById("gameArea").style.display = "block";
+
+    document.getElementById("message").innerText = "";
+    document.getElementById("gameContent").innerHTML = "";
+
+    updateScore();
+
+    if (game === "memory") memoryGame();
+    if (game === "number") numberGame();
+    if (game === "picture") pictureGame();
+    if (game === "color") colorGame();
+}
+
+function showMessage(message) {
+    document.getElementById("message").innerText = message;
+}
+
+function addPoints() {
+    score += 10;
+    correctAnswers++;
+    updateScore();
+}
+
+function finishGame() {
+    completed = true;
+
+    document.getElementById("question").innerText =
+        "You have completed this game!";
+
+    document.getElementById("gameContent").innerHTML =
+        "<h3>Game Completed!</h3>" +
+        "<p>Correct answers: " + correctAnswers + "</p>" +
+        "<p>Final score: " + score + "</p>";
+
+    showMessage("Excellent work! You completed the activity.");
+}
+
+function goHome() {
+    completed = true;
+
+    document.getElementById("gameArea").style.display = "none";
+    document.getElementById("home").style.display = "block";
+
+    document.getElementById("gameContent").innerHTML = "";
+    document.getElementById("message").innerText = "";
+}
+
+function restartGame() {
+    if (currentGame) {
+        startGame(currentGame);
+    }
+}
+
+/* MEMORY MATCHING */
+
+function memoryGame() {
+    document.getElementById("gameTitle").innerText =
+        "Memory Matching";
+
+    document.getElementById("question").innerText =
+        "Find all matching pairs of symbols.";
+
+    const symbols = ["🍎", "🌸", "⭐", "🐶", "🍀", "🎈"];
+
+    memoryCards = [...symbols, ...symbols]
+        .sort(() => Math.random() - 0.5);
+
+    firstCard = null;
+    lockBoard = false;
+    memoryMatches = 0;
+
+    const container = document.createElement("div");
+    container.className = "cards";
+
+    memoryCards.forEach((symbol, index) => {
+
+        const button = document.createElement("button");
+
+        button.className = "memory-card";
+        button.innerText = "?";
+        button.dataset.symbol = symbol;
+        button.dataset.index = index;
+
+        button.onclick = () => flipCard(button);
+
+        container.appendChild(button);
+    });
+
+    document.getElementById("gameContent").appendChild(container);
+}
+
+function flipCard(button) {
+
+    if (
+        completed ||
+        lockBoard ||
+        button.classList.contains("matched") ||
+        button === firstCard
+    ) return;
+
+    button.innerText = button.dataset.symbol;
+
+    if (!firstCard) {
+        firstCard = button;
+        return;
+    }
+
+    attempts++;
+
+    if (firstCard.dataset.symbol === button.dataset.symbol) {
+
+        firstCard.classList.add("matched");
+        button.classList.add("matched");
+
+        firstCard.disabled = true;
+        button.disabled = true;
+
+        firstCard = null;
+        memoryMatches++;
+
+        addPoints();
+
+        if (memoryMatches === memoryCards.length / 2) {
+            finishGame();
+        }
+
+    } else {
+
+        lockBoard = true;
+
+        const previousCard = firstCard;
+        firstCard = null;
+
+        setTimeout(() => {
+            previousCard.innerText = "?";
+            button.innerText = "?";
+            lockBoard = false;
+        }, 800);
+    }
+}
+
+/* NUMBER SEQUENCE */
+
+function numberGame() {
+
+    document.getElementById("gameTitle").innerText =
+        "Number Sequence";
+
+    numberIndex = 0;
+
+    showNumberQuestion();
+}
+
+function showNumberQuestion() {
+
+    const item = numberQuestions[numberIndex];
+
+    document.getElementById("question").innerText =
+        "Complete the sequence. Question " +
+        (numberIndex + 1) + " of " + numberQuestions.length;
+
+    document.getElementById("gameContent").innerHTML =
+        "<h2>" + item.sequence + "</h2>";
+
+    const container = document.createElement("div");
+
+    container.className = "answer-buttons";
+
+    item.options.forEach(option => {
+
+        const button = document.createElement("button");
+
+        button.innerText = option;
+
+        button.onclick = () => {
+
+            if (completed) return;
+
+            attempts++;
+
+            if (option === item.answer) {
+
+                addPoints();
+
+                showMessage("Correct answer!");
+
+                numberIndex++;
+
+                if (numberIndex === numberQuestions.length) {
+                    finishGame();
+                } else {
+                    showNumberQuestion();
+                }
+
+            } else {
+                showMessage("Try again. Take your time!");
+            }
+        };
+
+        container.appendChild(button);
+    });
+
+    document.getElementById("gameContent").appendChild(container);
+}
+
+/* PICTURE RECOGNITION */
+
+function pictureGame() {
+
+    document.getElementById("gameTitle").innerText =
+        "Picture Recognition";
+
+    pictureIndex = 0;
+
+    showPictureQuestion();
+}
+
+function showPictureQuestion() {
+
+    const item = pictures[pictureIndex];
+
+    document.getElementById("question").innerText =
+        "Identify the picture. Question " +
+        (pictureIndex + 1) + " of " + pictures.length;
+
+    document.getElementById("gameContent").innerHTML =
+        "<div style='font-size:85px'>" + item.symbol + "</div>";
+
+    const container = document.createElement("div");
+
+    container.className = "answer-buttons";
+
+    item.answers.forEach(answer => {
+
+        const button = document.createElement("button");
+
+        button.innerText = answer;
+
+        button.onclick = () => {
+
+            if (completed) return;
+
+            attempts++;
+
+            if (answer === item.correct) {
+
+                addPoints();
+
+                showMessage("Correct answer!");
+
+                pictureIndex++;
+
+                if (pictureIndex === pictures.length) {
+                    finishGame();
+                } else {
+                    showPictureQuestion();
+                }
+
+            } else {
+                showMessage("Try again. Take your time!");
+            }
+        };
+
+        container.appendChild(button);
+    });
+
+    document.getElementById("gameContent").appendChild(container);
+}
+
+/* COLOR RECOGNITION */
+
+function colorGame() {
+
+    document.getElementById("gameTitle").innerText =
+        "Color Recognition";
+
+    colorIndex = 0;
+
+    showColorQuestion();
+}
+
+function showColorQuestion() {
+
+    const item = colors[colorIndex];
+
+    document.getElementById("question").innerText =
+        "Identify the color. Question " +
+        (colorIndex + 1) + " of " + colors.length;
+
+    document.getElementById("gameContent").innerHTML =
+        "<div style='width:140px;height:110px;background:" +
+        item.value +
+        ";border-radius:15px;margin:20px auto'></div>";
+
+    const container = document.createElement("div");
+
+    container.className = "answer-buttons";
+
+    colors.forEach(color => {
+
+        const button = document.createElement("button");
+
+        button.innerText = color.name;
+
+        button.onclick = () => {
+
+            if (completed) return;
+
+            attempts++;
+
+            if (color.name === item.name) {
+
+                addPoints();
+
+                showMessage("Correct answer!");
+
+                colorIndex++;
+
+                if (colorIndex === colors.length) {
+                    finishGame();
+                } else {
+                    showColorQuestion();
+                }
+
+            } else {
+                showMessage("Try again. Take your time!");
+            }
+        };
+
+        container.appendChild(button);
+    });
+
+    document.getElementById("gameContent").appendChild(container);
+}
+
+updateScore();
+</script>
+
+{% endblock %}

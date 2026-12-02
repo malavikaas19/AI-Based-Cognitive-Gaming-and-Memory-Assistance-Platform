@@ -1,0 +1,488 @@
+{% extends 'base.html' %}
+
+{% block title %}Daily Reminders{% endblock %}
+{% block page_heading %}Daily Reminders{% endblock %}
+
+{% block content %}
+
+<style>
+    .reminder-container {
+        max-width: 1100px;
+        margin: 20px auto;
+        color: #254b43;
+    }
+
+    .reminder-hero {
+        background: linear-gradient(135deg, #dff5e9, #c4ead6);
+        padding: 30px;
+        border-radius: 20px;
+        margin-bottom: 25px;
+        border: 1px solid #ccebd9;
+    }
+
+    .reminder-hero h1 {
+        color: #217b60;
+        margin-top: 0;
+        font-size: 27px;
+    }
+
+    .reminder-hero p {
+        color: #426b5b;
+        line-height: 1.7;
+        margin-bottom: 0;
+    }
+
+    .back-link {
+        display: inline-block;
+        margin-bottom: 20px;
+        padding: 10px 18px;
+        background: #e7f7ef;
+        color: #217b60;
+        border: 1px solid #ccebd9;
+        border-radius: 10px;
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+    .stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 18px;
+        margin-bottom: 25px;
+    }
+
+    .stat-card, .form-card, .reminder-card {
+        background: #ffffff;
+        padding: 24px;
+        border-radius: 17px;
+        border: 1px solid #e1f0e7;
+        box-shadow: 0 5px 20px rgba(45, 110, 80, 0.06);
+    }
+
+    .stat-card {
+        background: #f1faf4;
+    }
+
+    .stat-card h2 {
+        margin: 0;
+        color: #217b60;
+        font-size: 29px;
+    }
+
+    .stat-card p {
+        margin-bottom: 0;
+        color: #648575;
+    }
+
+    .section-title {
+        margin-top: 0;
+        color: #217b60;
+        margin-bottom: 20px;
+    }
+
+    .form-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 17px;
+    }
+
+    .field {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .field.full {
+        grid-column: 1 / -1;
+    }
+
+    .field label {
+        color: #426b5b;
+        font-weight: 600;
+        font-size: 14px;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #cce5d6;
+        border-radius: 10px;
+        font-size: 14px;
+        font-family: inherit;
+        background: #fbfefc;
+        color: #254b43;
+        box-sizing: border-box;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+        outline: none;
+        border-color: #38a982;
+        box-shadow: 0 0 0 3px rgba(56, 169, 130, 0.12);
+    }
+
+    .field textarea {
+        resize: vertical;
+    }
+
+    button {
+        border: none;
+        border-radius: 9px;
+        padding: 11px 17px;
+        cursor: pointer;
+        font-weight: bold;
+        transition: 0.2s;
+    }
+
+    .add-btn {
+        background: #38a982;
+        color: white;
+        margin-top: 20px;
+        padding: 13px 22px;
+    }
+
+    .add-btn:hover {
+        background: #217b60;
+        transform: translateY(-2px);
+    }
+
+    .reminders-section {
+        margin-top: 30px;
+    }
+
+    .reminder-card {
+        margin-bottom: 15px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 15px;
+        flex-wrap: wrap;
+        background: #ffffff;
+    }
+
+    .reminder-info {
+        flex: 1;
+        min-width: 220px;
+    }
+
+    .reminder-info h3 {
+        margin: 0 0 10px;
+        color: #217b60;
+        font-size: 19px;
+    }
+
+    .reminder-info p {
+        margin: 6px 0;
+        color: #648575;
+        line-height: 1.5;
+    }
+
+    .actions {
+        display: flex;
+        gap: 9px;
+        flex-wrap: wrap;
+    }
+
+    .complete-btn {
+        background: #dff5e9;
+        color: #217b60;
+    }
+
+    .delete-btn {
+        background: #fff0ee;
+        color: #bd5149;
+    }
+
+    .complete-btn:hover {
+        background: #c8edd8;
+    }
+
+    .delete-btn:hover {
+        background: #ffe0dc;
+    }
+
+    .completed {
+        opacity: 0.7;
+        background: #f7fbf8;
+    }
+
+    .completed h3 {
+        text-decoration: line-through;
+    }
+
+    .status {
+        display: inline-block;
+        font-size: 13px;
+        font-weight: bold;
+        color: #217b60;
+        background: #e7f7ef;
+        padding: 5px 11px;
+        border-radius: 20px;
+    }
+
+    .empty {
+        background: white;
+        padding: 30px;
+        border-radius: 15px;
+        text-align: center;
+        color: #789487;
+        border: 1px solid #e1f0e7;
+    }
+
+    .message {
+        padding: 13px 16px;
+        margin-bottom: 15px;
+        background: #e7f7ef;
+        color: #217b60;
+        border: 1px solid #ccebd9;
+        border-radius: 10px;
+    }
+
+    .footer-note {
+        text-align: center;
+        color: #789487;
+        font-size: 13px;
+        margin-top: 25px;
+    }
+
+    @media (max-width: 600px) {
+        .reminder-hero,
+        .form-card,
+        .reminder-card {
+            padding: 20px;
+        }
+
+        .form-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .field.full {
+            grid-column: auto;
+        }
+
+        .reminder-card {
+            align-items: flex-start;
+        }
+    }
+</style>
+
+<div class="reminder-container">
+
+    <a href="{% url 'progress_tracking:ai_dashboard' %}"
+       class="back-link">
+        ← Back to Dashboard
+    </a>
+
+    <div class="reminder-hero">
+        <h1>🌿 Daily Reminders</h1>
+        <p>
+            Organize your daily cognitive activities and practice sessions.
+            Create reminders, track completed activities and maintain
+            a consistent routine.
+        </p>
+    </div>
+
+    <!-- Messages -->
+    {% if messages %}
+        {% for message in messages %}
+            <div class="message">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <!-- Statistics -->
+    <div class="stats">
+
+        <div class="stat-card">
+            <h2>{{ total_reminders }}</h2>
+            <p>Total Reminders</p>
+        </div>
+
+        <div class="stat-card">
+            <h2>{{ pending_reminders }}</h2>
+            <p>Pending Reminders</p>
+        </div>
+
+        <div class="stat-card">
+            <h2>{{ completed_reminders }}</h2>
+            <p>Completed Reminders</p>
+        </div>
+
+    </div>
+
+    <!-- Create Reminder -->
+    <div class="form-card">
+
+        <h2 class="section-title">
+            ➕ Create a New Reminder
+        </h2>
+
+        <form method="POST"
+              action="{% url 'reminders:add_reminder' %}">
+
+            {% csrf_token %}
+
+            <div class="form-grid">
+
+                <div class="field full">
+                    <label for="title">Reminder Title *</label>
+
+                    <input
+                        type="text"
+                        id="title"
+                        name="title"
+                        maxlength="150"
+                        required
+                        placeholder="Example: Complete memory practice">
+                </div>
+
+                <div class="field full">
+                    <label for="description">Description</label>
+
+                    <textarea
+                        id="description"
+                        name="description"
+                        rows="3"
+                        placeholder="Enter reminder details"></textarea>
+                </div>
+
+                <div class="field">
+                    <label for="reminder_type">Reminder Type</label>
+
+                    <select id="reminder_type" name="reminder_type">
+                        <option value="Game Practice">Game Practice</option>
+                        <option value="Memory Exercise">Memory Exercise</option>
+                        <option value="Daily Activity">Daily Activity</option>
+                        <option value="General">General</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="reminder_date">Date *</label>
+
+                    <input
+                        type="date"
+                        id="reminder_date"
+                        name="reminder_date"
+                        required>
+                </div>
+
+                <div class="field">
+                    <label for="reminder_time">Time *</label>
+
+                    <input
+                        type="time"
+                        id="reminder_time"
+                        name="reminder_time"
+                        required>
+                </div>
+
+            </div>
+
+            <button type="submit" class="add-btn">
+                + Add Reminder
+            </button>
+
+        </form>
+
+    </div>
+
+    <!-- Reminder List -->
+    <div class="reminders-section">
+
+        <h2 class="section-title">
+            📅 Your Reminders
+        </h2>
+
+        {% for reminder in reminders %}
+
+            <div class="reminder-card {% if reminder.is_completed %}completed{% endif %}">
+
+                <div class="reminder-info">
+
+                    <h3>{{ reminder.title }}</h3>
+
+                    <p>
+                        {{ reminder.description|default:"No description provided." }}
+                    </p>
+
+                    <p>
+                        <strong>Type:</strong>
+                        {{ reminder.reminder_type }}
+                    </p>
+
+                    <p>
+                        <strong>Date:</strong>
+                        {{ reminder.reminder_date }}
+                        |
+                        <strong>Time:</strong>
+                        {{ reminder.reminder_time|time:"h:i A" }}
+                    </p>
+
+                    <p>
+                        {% if reminder.is_completed %}
+                            <span class="status">✓ Completed</span>
+                        {% else %}
+                            <span class="status">● Pending</span>
+                        {% endif %}
+                    </p>
+
+                </div>
+
+                <div class="actions">
+
+                    <form method="POST"
+                          action="{% url 'reminders:complete_reminder' reminder.id %}">
+
+                        {% csrf_token %}
+
+                        <button type="submit" class="complete-btn">
+
+                            {% if reminder.is_completed %}
+                                Mark Pending
+                            {% else %}
+                                Mark Completed
+                            {% endif %}
+
+                        </button>
+
+                    </form>
+
+                    <form method="POST"
+                          action="{% url 'reminders:delete_reminder' reminder.id %}"
+                          onsubmit="return confirm('Delete this reminder?');">
+
+                        {% csrf_token %}
+
+                        <button type="submit" class="delete-btn">
+                            Delete
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        {% empty %}
+
+            <div class="empty">
+                <h3>No reminders yet 🌱</h3>
+                <p>Create your first reminder using the form above.</p>
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+    <p class="footer-note">
+        MindBloom AI · Every Memory Matters
+    </p>
+
+</div>
+
+{% endblock %}

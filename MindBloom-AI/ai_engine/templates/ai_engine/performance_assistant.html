@@ -1,0 +1,340 @@
+{% extends 'base.html' %}
+
+{% block title %}AI Performance Assistant{% endblock %}
+{% block page_heading %}AI Performance Assistant{% endblock %}
+
+{% block content %}
+
+<style>
+    .assistant-container {
+        max-width: 1100px;
+        margin: 20px auto;
+        color: #254b43;
+    }
+
+    .assistant-hero {
+        background: linear-gradient(135deg, #dff5e9, #c4ead6);
+        color: #245c49;
+        padding: 35px;
+        border-radius: 22px;
+        margin-bottom: 25px;
+        border: 1px solid #ccebd9;
+    }
+
+    .assistant-hero h1 {
+        font-size: 28px;
+        margin: 0 0 12px;
+        color: #217b60;
+    }
+
+    .assistant-hero p {
+        line-height: 1.7;
+        margin: 0;
+        color: #426b5b;
+    }
+
+    .assistant-card {
+        background: #ffffff;
+        padding: 28px;
+        border-radius: 20px;
+        border: 1px solid #e1f0e7;
+        box-shadow: 0 5px 20px rgba(45, 110, 80, 0.06);
+        margin-bottom: 22px;
+    }
+
+    .assistant-card h2 {
+        color: #217b60;
+        margin-top: 0;
+        margin-bottom: 20px;
+    }
+
+    .question-input {
+        width: 100%;
+        min-height: 110px;
+        padding: 15px;
+        border: 1px solid #cce5d6;
+        border-radius: 12px;
+        font-size: 15px;
+        resize: vertical;
+        box-sizing: border-box;
+        font-family: inherit;
+        background: #fbfefc;
+        color: #254b43;
+    }
+
+    .question-input:focus {
+        outline: none;
+        border-color: #38a982;
+        box-shadow: 0 0 0 3px rgba(56, 169, 130, 0.12);
+    }
+
+    .ask-button {
+        margin-top: 15px;
+        padding: 13px 28px;
+        border: none;
+        border-radius: 10px;
+        background: #38a982;
+        color: white;
+        font-size: 15px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.2s;
+    }
+
+    .ask-button:hover {
+        background: #217b60;
+        transform: translateY(-2px);
+    }
+
+    .answer-box {
+        background: #edf8f1;
+        border-left: 5px solid #38a982;
+        padding: 20px;
+        border-radius: 12px;
+        line-height: 1.7;
+        color: #28684f;
+    }
+
+    .assistant-card h3 {
+        color: #217b60;
+        margin-top: 25px;
+    }
+
+    .suggestion-list {
+        padding-left: 22px;
+        line-height: 2;
+        color: #426b5b;
+    }
+
+    .suggestion-list li {
+        margin-bottom: 5px;
+    }
+
+    .example-questions {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+        gap: 12px;
+    }
+
+    .example-question {
+        padding: 15px;
+        background: #f1faf4;
+        border-radius: 12px;
+        color: #28684f;
+        font-size: 14px;
+        cursor: pointer;
+        border: 1px solid #d8eddf;
+        text-align: left;
+        transition: 0.2s;
+    }
+
+    .example-question:hover {
+        background: #dff5e9;
+        border-color: #8acbad;
+        transform: translateY(-2px);
+    }
+
+    .assistant-note {
+        text-align: center;
+        color: #789487;
+        font-size: 13px;
+        margin-top: 25px;
+    }
+
+    @media (max-width: 600px) {
+        .assistant-hero {
+            padding: 24px;
+        }
+
+        .assistant-card {
+            padding: 20px;
+        }
+
+        .assistant-hero h1 {
+            font-size: 23px;
+        }
+    }
+</style>
+
+<div class="assistant-container">
+    <a href="{% url 'progress_tracking:ai_dashboard' %}"
+   style="
+       display: inline-block;
+       margin-bottom: 20px;
+       padding: 10px 18px;
+       background: #e7f7ef;
+       color: #217b60;
+       border: 1px solid #ccebd9;
+       border-radius: 10px;
+       text-decoration: none;
+       font-weight: 600;
+   ">
+    ← Back to Dashboard
+</a>
+
+    <div class="assistant-hero">
+        <h1>🧠 Your AI Performance Assistant</h1>
+
+        <p>
+            Ask questions about your cognitive game performance.
+            Get insights and recommendations based on your recorded
+            scores, accuracy and game history.
+        </p>
+    </div>
+
+    <div class="assistant-card">
+
+        <h2>💬 Ask Your Question</h2>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <textarea
+                class="question-input"
+                id="question"
+                name="question"
+                placeholder="Example: Which game am I performing best in?"
+                required>{{ question }}</textarea>
+
+            <button type="submit" class="ask-button">
+                ✨ Ask AI Assistant
+            </button>
+
+        </form>
+
+    </div>
+
+    {% if performance %}
+    <div class="assistant-card">
+
+        <h2>📊 Your Performance Overview</h2>
+
+        {% if performance.status == "No Data" %}
+
+            <p>{{ performance.message }}</p>
+
+        {% else %}
+
+            <div class="example-questions">
+
+                <div class="example-question">
+                    <strong>Total Games</strong>
+                    <h2>{{ performance.total_games }}</h2>
+                </div>
+
+                <div class="example-question">
+                    <strong>Average Score</strong>
+                    <h2>{{ performance.average_score }}</h2>
+                </div>
+
+                <div class="example-question">
+                    <strong>Average Accuracy</strong>
+                    <h2>{{ performance.average_accuracy }}%</h2>
+                </div>
+
+                <div class="example-question">
+                    <strong>Average Time</strong>
+                    <h2>{{ performance.average_time }} sec</h2>
+                </div>
+
+            </div>
+
+            {% if performance.insights %}
+                <h3>🌱 Performance Insights</h3>
+
+                <ul class="suggestion-list">
+                    {% for insight in performance.insights %}
+                        <li>{{ insight }}</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+
+        {% endif %}
+
+    </div>
+    {% endif %}
+
+    {% if answer %}
+
+    <div class="assistant-card">
+
+        <h2>🤖 Assistant Response</h2>
+
+        <div class="answer-box">
+            {{ answer }}
+        </div>
+
+        {% if suggestions %}
+
+            <h3>🌿 Personalized Suggestions</h3>
+
+            <ul class="suggestion-list">
+                {% for suggestion in suggestions %}
+                    <li>{{ suggestion }}</li>
+                {% endfor %}
+            </ul>
+
+        {% endif %}
+
+    </div>
+
+    {% endif %}
+
+    <div class="assistant-card">
+
+        <h2>💡 Try Asking</h2>
+
+        <div class="example-questions">
+
+            <button type="button" class="example-question"
+                onclick="setQuestion('Which game am I performing best in?')">
+                🏆 Which game am I performing best in?
+            </button>
+
+            <button type="button" class="example-question"
+                onclick="setQuestion('How can I improve my accuracy?')">
+                🎯 How can I improve my accuracy?
+            </button>
+
+            <button type="button" class="example-question"
+                onclick="setQuestion('What is my average score?')">
+                📊 What is my average score?
+            </button>
+
+            <button type="button" class="example-question"
+                onclick="setQuestion('What difficulty should I try?')">
+                🎮 What difficulty should I try?
+            </button>
+
+            <button type="button" class="example-question"
+                onclick="setQuestion('What should I practise next?')">
+                🌱 What should I practise next?
+            </button>
+
+            <button type="button" class="example-question"
+                onclick="setQuestion('How much time do I take to complete games?')">
+                ⏱️ How much time do I take to complete games?
+            </button>
+
+        </div>
+
+    </div>
+
+    <p class="assistant-note">
+        MindBloom AI · Every Memory Matters
+        <br>
+        This assistant uses rule-based analysis of recorded game performance.
+        Its suggestions are informational.
+    </p>
+
+</div>
+
+<script>
+    function setQuestion(question) {
+        const input = document.getElementById("question");
+        input.value = question;
+        input.focus();
+    }
+</script>
+
+{% endblock %}

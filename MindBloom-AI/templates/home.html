@@ -1,0 +1,638 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#eaf4ef">
+<title>MindBloom AI | Every Memory Matters</title>
+
+<style>
+:root {
+    --ink: #102f43;
+    --muted: #526b78;
+    --green: #087b59;
+    --green2: #0a9b6d;
+    --white: #fff;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+    margin: 0;
+    font-family: Inter, system-ui, Arial, sans-serif;
+    background: linear-gradient(135deg,#f8fbf8,#f0f5ff 50%,#f8f4ff);
+    color: var(--ink);
+    font-size: 17px;
+    line-height: 1.55;
+}
+
+a { color: inherit; }
+
+button { font: inherit; }
+
+:focus-visible {
+    outline: 3px solid #135da0;
+    outline-offset: 4px;
+}
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    padding: 14px 4%;
+    background: #f8fbf6e8;
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid #dbe8e5;
+}
+
+.nav {
+    max-width: 1400px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    text-decoration: none;
+    font-weight: 900;
+    font-size: 1.35rem;
+}
+
+.brand-mark {
+    width: 46px;
+    height: 46px;
+    display: grid;
+    place-items: center;
+    border-radius: 16px;
+    color: white;
+    font-size: 26px;
+    background: linear-gradient(145deg,#24b98a,#08614e);
+}
+
+.brand-ai { color: #1688ca; }
+
+.navlinks {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 7px;
+    border-radius: 999px;
+    background: #ffffffb0;
+}
+
+.navlinks a {
+    padding: 10px 14px;
+    border-radius: 999px;
+    text-decoration: none;
+    font-weight: 750;
+    font-size: .95rem;
+    white-space: nowrap;
+}
+
+.navlinks a:hover,
+.navlinks a.active {
+    background: linear-gradient(145deg,#19a875,#08714f);
+    color: white;
+}
+
+.btn {
+    border: 0;
+    border-radius: 16px;
+    padding: 13px 20px;
+    min-height: 48px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    text-decoration: none;
+    font-weight: 850;
+    cursor: pointer;
+    transition: transform .18s;
+}
+
+.btn:hover { transform: translateY(-3px); }
+
+.primary {
+    color: white;
+    background: linear-gradient(145deg,#19b783,#06694c);
+    box-shadow: 0 12px 22px #087b5937;
+}
+
+.secondary {
+    color: #173b51;
+    background: linear-gradient(145deg,#fff,#e8f0f8);
+    border: 1px solid white;
+}
+
+.login { border-radius: 999px; }
+
+main {
+    max-width: 1400px;
+    margin: auto;
+    padding: 0 4%;
+}
+
+.hero {
+    min-height: 560px;
+    padding: 54px 0 36px;
+    display: grid;
+    grid-template-columns: 1.02fr .98fr;
+    gap: 22px;
+    align-items: center;
+}
+
+.eyebrow {
+    display: inline-flex;
+    border: 1px solid #d3e9d8;
+    border-radius: 999px;
+    padding: 8px 14px;
+    background: #e6f8e9;
+    font-size: .9rem;
+    font-weight: 850;
+    color: #17654e;
+}
+
+h1 {
+    font-size: clamp(2.6rem,5.4vw,5rem);
+    line-height: 1.04;
+    letter-spacing: -.065em;
+    margin: 21px 0;
+}
+
+.gradient-text {
+    background: linear-gradient(90deg,#12374a,#0b9b6b 70%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.lead {
+    font-size: 1.2rem;
+    color: #425f6c;
+    max-width: 570px;
+}
+
+.hero-actions {
+    display: flex;
+    gap: 13px;
+    flex-wrap: wrap;
+    margin: 26px 0 18px;
+}
+
+.note { color: #637982; font-size: .92rem; }
+
+.scene {
+    min-height: 440px;
+    position: relative;
+    display: grid;
+    place-items: center;
+}
+
+.scene-glow {
+    position: absolute;
+    width: 88%;
+    height: 82%;
+    border-radius: 50%;
+    background: radial-gradient(ellipse,#c8e8e6,#e5eefe 50%,#f0e8ff 72%,transparent 73%);
+}
+
+.couple-card {
+    position: relative;
+    width: min(420px,86%);
+    padding: 24px;
+    border-radius: 34px;
+    text-align: center;
+    background: linear-gradient(145deg,#ffffffed,#eaf7f2dc);
+    border: 1px solid white;
+    box-shadow: 0 26px 45px #103e5630;
+    transition: transform .3s;
+}
+
+.scene:hover .couple-card { transform: translateY(-5px); }
+
+.people {
+    font-size: clamp(5rem,10vw,8rem);
+    line-height: 1.25;
+}
+
+.couple-card h2 { font-size: 1.45rem; }
+
+.couple-card p { color: var(--muted); }
+
+.float-chip {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    width: 78px;
+    height: 78px;
+    border-radius: 23px;
+    font-size: 2.25rem;
+    background: linear-gradient(145deg,#fff,#e5f1ff);
+    box-shadow: 0 18px 25px #31546b2b;
+    animation: float 4.5s ease-in-out infinite;
+}
+
+.chip-brain { left: 3%; top: 8%; }
+.chip-calendar { right: 2%; top: 13%; animation-delay: -1s; }
+.chip-puzzle { left: 1%; bottom: 17%; animation-delay: -2s; }
+.chip-heart { right: 5%; bottom: 13%; animation-delay: -.5s; }
+
+@keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-13px); }
+}
+
+.section { padding: 38px 0; }
+
+.section-head { margin-bottom: 23px; }
+
+.section-head h2 {
+    font-size: clamp(1.8rem,3vw,2.6rem);
+    margin: 0 0 8px;
+}
+
+.section-head p { color: var(--muted); }
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 19px;
+}
+
+.feature {
+    min-height: 255px;
+    padding: 24px;
+    border-radius: 27px;
+    border: 1px solid white;
+    background: linear-gradient(145deg,#fff,#e9f2ff);
+    box-shadow: 0 17px 28px #234e6518;
+    transition: transform .2s, box-shadow .2s;
+}
+
+.feature:nth-child(2) { background: linear-gradient(145deg,#fff,#e9f8d9); }
+.feature:nth-child(3) { background: linear-gradient(145deg,#fff,#f1e8ff); }
+.feature:nth-child(4) { background: linear-gradient(145deg,#fff,#ddf7f6); }
+
+.feature:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 25px 40px #234e6529;
+}
+
+.feature-icon {
+    width: 68px;
+    height: 68px;
+    display: grid;
+    place-items: center;
+    font-size: 2.25rem;
+    border-radius: 22px;
+    background: #ffffffb8;
+    margin-bottom: 18px;
+}
+
+.feature h3 { font-size: 1.2rem; }
+
+.feature p {
+    font-size: .98rem;
+    color: #4c6572;
+}
+
+.feature a {
+    font-weight: 850;
+    color: #087353;
+    text-decoration: none;
+}
+
+.feature a:hover { text-decoration: underline; }
+
+.bottom-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.info-panel {
+    border-radius: 28px;
+    padding: 26px;
+    background: #ffffffad;
+    border: 1px solid white;
+    box-shadow: 0 14px 30px #254c6015;
+}
+
+.info-panel h2 { margin-top: 0; }
+
+.info-panel p { color: var(--muted); }
+
+.pills {
+    display: flex;
+    gap: 9px;
+    flex-wrap: wrap;
+}
+
+.pill {
+    background: #e7f6ed;
+    border: 1px solid #d4e9dc;
+    border-radius: 999px;
+    padding: 8px 12px;
+    font-weight: 750;
+    font-size: .9rem;
+}
+
+.disclaimer {
+    margin: 26px 0 40px;
+    border-radius: 20px;
+    padding: 17px 20px;
+    background: #fff8df;
+    border: 1px solid #e7d99b;
+    color: #4d421d;
+}
+
+footer {
+    background: #e9f4ee;
+    border-top: 1px solid #d5e5df;
+    padding: 26px 4%;
+    color: #49636d;
+}
+
+.footer-inner {
+    max-width: 1400px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+.status { min-height: 25px; color: #0b7252; font-weight: 750; }
+
+@media(max-width:1000px) {
+    .nav { flex-wrap: wrap; }
+    .navlinks { order: 3; width: 100%; justify-content: center; flex-wrap: wrap; }
+    .hero { grid-template-columns: 1fr 1fr; }
+    .features { grid-template-columns: repeat(2,1fr); }
+}
+
+@media(max-width:700px) {
+    header { position: static; }
+    .nav { justify-content: center; }
+    .brand { margin-right: auto; }
+    .navlinks { overflow-x: auto; justify-content: flex-start; flex-wrap: nowrap; }
+    .login { display: none; }
+    .hero { grid-template-columns: 1fr; padding-top: 36px; }
+    .scene { min-height: 350px; }
+    .couple-card { width: 76%; }
+    .float-chip { width: 60px; height: 60px; font-size: 1.8rem; }
+    .bottom-grid { grid-template-columns: 1fr; }
+    .features { gap: 13px; }
+}
+
+@media(max-width:460px) {
+    body { font-size: 16px; }
+    .features { grid-template-columns: 1fr; }
+    .feature { min-height: 0; }
+    .hero-actions .btn { width: 100%; }
+    .scene { min-height: 320px; }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    *,*::before,*::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="nav">
+
+        <a class="brand" href="{% url 'home' %}">
+            <span class="brand-mark">✿</span>
+            <span>MindBloom <span class="brand-ai">AI</span></span>
+        </a>
+
+        <nav class="navlinks" aria-label="Main navigation">
+            <a class="active" href="{% url 'home' %}">⌂ Home</a>
+            <a href="{% url 'integration:cognitive_games' %}">🧩 Brain Games</a>
+            <a href="{% url 'reminders:reminder_dashboard' %}">🔔 Reminders</a>
+            <a href="{% url 'caregiver:caregiver_dashboard' %}">♡ Caregiver</a>
+            <a href="{% url 'progress_tracking:ai_dashboard' %}">📈 Progress</a>
+            <a href="#about">ⓘ About</a>
+        </nav>
+
+        <a class="btn primary login" href="{% url 'login' %}">♙ Login</a>
+
+    </div>
+</header>
+
+<main id="main">
+
+    <section class="hero" id="home">
+
+        <div class="hero-copy">
+
+            <span class="eyebrow">✦ AI-inspired cognitive support</span>
+
+            <h1>
+                A Brighter Mind,<br>
+                <span class="gradient-text">A Happier Tomorrow</span>
+            </h1>
+
+            <p class="lead">
+                Engaging cognitive games, helpful reminders, and caring support
+                — all in one welcoming place.
+            </p>
+
+            <div class="hero-actions">
+                <a class="btn primary" href="{% url 'integration:cognitive_games' %}">
+                    ▶ Start a Brain Game →
+                </a>
+
+                <a class="btn secondary" href="#features">
+                    Explore Features ↓
+                </a>
+            </div>
+
+            <p class="note">
+                A gentle experience, designed for older adults and the people who care for them.
+            </p>
+
+        </div>
+
+        <div class="scene">
+            <div class="scene-glow"></div>
+
+            <div class="float-chip chip-brain">🧠</div>
+            <div class="float-chip chip-calendar">📅</div>
+            <div class="float-chip chip-puzzle">🧩</div>
+            <div class="float-chip chip-heart">💚</div>
+
+            <div class="couple-card">
+                <div class="people">👴🏻👵🏻</div>
+                <h2>Let's enjoy a moment together</h2>
+                <p>Small steps. Familiar routines. Meaningful moments.</p>
+            </div>
+        </div>
+
+    </section>
+
+    <section class="section" id="features">
+
+        <div class="section-head">
+            <h2>Support for everyday moments</h2>
+            <p>Clear choices and friendly tools help make the day feel a little easier.</p>
+        </div>
+
+        <div class="features">
+
+            <article class="feature">
+                <div class="feature-icon">🧩</div>
+                <h3>Brain Games</h3>
+                <p>Enjoy simple matching activities, puzzles, and memory games at your own pace.</p>
+                <a href="{% url 'integration:cognitive_games' %}">Play a game →</a>
+            </article>
+
+            <article class="feature">
+                <div class="feature-icon">🔔</div>
+                <h3>Daily Reminders</h3>
+                <p>Keep daily routines, appointments, and activities easy to find.</p>
+                <a href="{% url 'reminders:reminder_dashboard' %}">View reminders →</a>
+            </article>
+
+            <article class="feature">
+                <div class="feature-icon">🤝</div>
+                <h3>Caregiver Support</h3>
+                <p>Find helpful tools for building calm routines and shared activities.</p>
+                <a href="{% url 'caregiver:caregiver_dashboard' %}">Caregiver tools →</a>
+            </article>
+
+            <article class="feature">
+                <div class="feature-icon">📈</div>
+                <h3>Track Progress</h3>
+                <p>Review activity participation with simple, encouraging summaries.</p>
+                <a href="{% url 'progress_tracking:ai_dashboard' %}">View progress →</a>
+            </article>
+
+        </div>
+
+    </section>
+
+    <section class="section bottom-grid" id="about">
+
+        <article class="info-panel">
+            <h2>Made to feel comfortable</h2>
+
+            <p>
+                Readable text, strong contrast, spacious buttons, clear navigation,
+                and reduced-motion support help keep the experience approachable.
+            </p>
+
+            <div class="pills">
+                <span class="pill">✓ Senior-friendly</span>
+                <span class="pill">✓ Calm colors</span>
+                <span class="pill">✓ Simple navigation</span>
+            </div>
+        </article>
+
+        <article class="info-panel">
+            <h2>A shared journey</h2>
+
+            <p>
+                Caregivers can help choose familiar activities, support daily routines,
+                and celebrate time spent together — without pressure to perform.
+            </p>
+
+            <button class="btn secondary" id="tipsBtn" type="button">
+                Show a caregiver tip
+            </button>
+
+            <p class="status" id="tipText" role="status" aria-live="polite"></p>
+        </article>
+
+    </section>
+
+    <div class="disclaimer">
+        <strong>Important:</strong>
+        This platform is designed to support engagement and daily routines.
+        Its activities do not diagnose, prevent, or treat dementia and are not
+        a substitute for professional medical advice or care.
+    </div>
+
+</main>
+
+<footer>
+    <div class="footer-inner">
+        <strong>🌿 MindBloom AI — Every Memory Matters</strong>
+        <span>Designed with kindness, clarity, and accessibility.</span>
+    </div>
+</footer>
+
+<script>
+(() => {
+
+    const tips = [
+        'Offer two simple choices at a time to make decisions feel easier.',
+        'Celebrate participation and shared time rather than speed or scores.',
+        'A familiar photo, song, or routine can be a comforting activity starter.',
+        'If someone seems tired or frustrated, pause and try again another time.'
+    ];
+
+    let tip = 0;
+
+    const tipsButton = document.getElementById('tipsBtn');
+    const tipText = document.getElementById('tipText');
+
+    tipsButton.addEventListener('click', () => {
+        tipText.textContent = tips[tip % tips.length];
+        tip++;
+    });
+
+    const navLinks = document.querySelectorAll('.navlinks a');
+
+    navLinks.forEach(link => {
+        link.addEventListener('click', () => {
+            navLinks.forEach(item => item.classList.remove('active'));
+            link.classList.add('active');
+        });
+    });
+
+    const cards = document.querySelectorAll('.feature');
+
+    if (
+        window.matchMedia('(hover: hover) and (pointer: fine)').matches &&
+        !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+        cards.forEach(card => {
+
+            card.addEventListener('pointermove', event => {
+                const rect = card.getBoundingClientRect();
+
+                const x = (event.clientX - rect.left) / rect.width;
+                const y = (event.clientY - rect.top) / rect.height;
+
+                card.style.transform =
+                    `perspective(800px) rotateX(${(0.5-y)*5}deg) rotateY(${(x-0.5)*6}deg) translateY(-3px)`;
+            });
+
+            card.addEventListener('pointerleave', () => {
+                card.style.transform = '';
+            });
+
+        });
+    }
+
+})();
+</script>
+
+</body>
+</html>

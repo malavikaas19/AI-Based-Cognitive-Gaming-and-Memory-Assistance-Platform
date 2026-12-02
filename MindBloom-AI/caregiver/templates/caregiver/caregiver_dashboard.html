@@ -1,0 +1,391 @@
+{% extends 'base.html' %}
+
+{% block title %}Caregiver Support{% endblock %}
+{% block page_heading %}Caregiver Support{% endblock %}
+
+{% block content %}
+
+<style>
+    .caregiver-container {
+        max-width: 1100px;
+        margin: 20px auto;
+        color: #254b43;
+    }
+
+    .caregiver-hero {
+        background: linear-gradient(135deg, #dff5e9, #c4ead6);
+        padding: 30px;
+        border-radius: 20px;
+        margin-bottom: 25px;
+        border: 1px solid #ccebd9;
+    }
+
+    .caregiver-hero h1 {
+        color: #217b60;
+        margin-top: 0;
+        font-size: 27px;
+    }
+
+    .caregiver-hero p {
+        color: #426b5b;
+        line-height: 1.7;
+        margin-bottom: 0;
+    }
+
+    .back-link {
+        display: inline-block;
+        margin-bottom: 20px;
+        padding: 10px 18px;
+        background: #e7f7ef;
+        color: #217b60;
+        border: 1px solid #ccebd9;
+        border-radius: 10px;
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+    .caregiver-card {
+        background: #ffffff;
+        padding: 25px;
+        margin-bottom: 22px;
+        border-radius: 18px;
+        border: 1px solid #e1f0e7;
+        box-shadow: 0 5px 20px rgba(45, 110, 80, 0.06);
+    }
+
+    .caregiver-card h2 {
+        color: #217b60;
+        margin-top: 0;
+        margin-bottom: 20px;
+        font-size: 21px;
+    }
+
+    .stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+        gap: 18px;
+    }
+
+    .stat {
+        background: #f1faf4;
+        border: 1px solid #d8eddf;
+        border-radius: 14px;
+        padding: 22px;
+    }
+
+    .stat h2 {
+        font-size: 30px;
+        color: #217b60;
+        margin: 0;
+    }
+
+    .stat p {
+        color: #648575;
+        margin-bottom: 0;
+    }
+
+    .caregiver-input {
+        width: 100%;
+        padding: 13px;
+        border: 1px solid #cce5d6;
+        border-radius: 10px;
+        margin: 12px 0;
+        font-size: 15px;
+        box-sizing: border-box;
+        background: #fbfefc;
+        color: #254b43;
+    }
+
+    .caregiver-input:focus {
+        outline: none;
+        border-color: #38a982;
+        box-shadow: 0 0 0 3px rgba(56, 169, 130, 0.12);
+    }
+
+    .primary-btn {
+        background: #38a982;
+        color: white;
+        padding: 12px 20px;
+        border: none;
+        border-radius: 9px;
+        cursor: pointer;
+        font-weight: bold;
+    }
+
+    .primary-btn:hover {
+        background: #217b60;
+    }
+
+    .request-item {
+        padding: 17px;
+        border: 1px solid #e1f0e7;
+        border-radius: 12px;
+        margin-top: 13px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+        background: #fbfefc;
+    }
+
+    .request-item p {
+        margin: 6px 0;
+        color: #789487;
+    }
+
+    .request-actions {
+        display: flex;
+        gap: 9px;
+        flex-wrap: wrap;
+    }
+
+    .approve-btn,
+    .reject-btn,
+    .progress-btn {
+        display: inline-block;
+        padding: 10px 16px;
+        border: none;
+        border-radius: 9px;
+        text-decoration: none;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    .approve-btn {
+        background: #dff5e9;
+        color: #217b60;
+    }
+
+    .reject-btn {
+        background: #fff0ee;
+        color: #bd5149;
+    }
+
+    .progress-btn {
+        background: #38a982;
+        color: white;
+    }
+
+    .status {
+        display: inline-block;
+        margin-top: 5px;
+        color: #217b60;
+        font-weight: bold;
+        font-size: 13px;
+    }
+
+    .message {
+        padding: 13px 16px;
+        margin-bottom: 15px;
+        border-radius: 10px;
+        background: #e7f7ef;
+        color: #217b60;
+        border: 1px solid #ccebd9;
+    }
+
+    .empty {
+        color: #789487;
+        padding: 15px 0;
+    }
+
+    @media (max-width: 600px) {
+        .caregiver-hero,
+        .caregiver-card {
+            padding: 20px;
+        }
+
+        .request-item {
+            align-items: flex-start;
+        }
+    }
+</style>
+
+<div class="caregiver-container">
+
+    <a href="{% url 'progress_tracking:ai_dashboard' %}"
+       class="back-link">
+        ← Back to Dashboard
+    </a>
+
+    <div class="caregiver-hero">
+        <h1>🤝 Caregiver Support</h1>
+        <p>
+            Manage caregiver connections and support cognitive progress.
+            Connect with trusted people and view progress when a request
+            has been approved.
+        </p>
+    </div>
+
+    <!-- Messages -->
+    {% if messages %}
+        {% for message in messages %}
+            <div class="message">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+
+    <!-- Statistics -->
+    <div class="caregiver-card">
+
+        <h2>📊 Connection Overview</h2>
+
+        <div class="stats">
+
+            <div class="stat">
+                <h2>{{ approved_connections }}</h2>
+                <p>Approved Connections</p>
+            </div>
+
+            <div class="stat">
+                <h2>{{ sent_requests.count }}</h2>
+                <p>Sent Requests</p>
+            </div>
+
+            <div class="stat">
+                <h2>{{ received_requests.count }}</h2>
+                <p>Received Requests</p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Send Request -->
+    <div class="caregiver-card">
+
+        <h2>➕ Send a Connection Request</h2>
+
+        <p>
+            Enter the username of the person you want to connect with.
+        </p>
+
+        <form method="POST"
+              action="{% url 'caregiver:send_connection_request' %}">
+
+            {% csrf_token %}
+
+            <input
+                class="caregiver-input"
+                type="text"
+                name="username"
+                placeholder="Enter user's username"
+                maxlength="150"
+                required
+            >
+
+            <button type="submit" class="primary-btn">
+                Send Request
+            </button>
+
+        </form>
+
+    </div>
+
+    <!-- Received Requests -->
+    <div class="caregiver-card">
+
+        <h2>📩 Received Connection Requests</h2>
+
+        {% for connection in received_requests %}
+
+            <div class="request-item">
+
+                <div>
+                    <strong>{{ connection.caregiver.username }}</strong>
+                    <p>Requested to connect with you</p>
+                    <span class="status">{{ connection.status }}</span>
+                </div>
+
+                {% if connection.status == 'Pending' %}
+
+                    <div class="request-actions">
+
+                        <form method="POST"
+                              action="{% url 'caregiver:respond_to_request' connection.id %}">
+
+                            {% csrf_token %}
+
+                            <input type="hidden"
+                                   name="action"
+                                   value="approve">
+
+                            <button class="approve-btn" type="submit">
+                                ✓ Approve
+                            </button>
+
+                        </form>
+
+                        <form method="POST"
+                              action="{% url 'caregiver:respond_to_request' connection.id %}">
+
+                            {% csrf_token %}
+
+                            <input type="hidden"
+                                   name="action"
+                                   value="reject">
+
+                            <button class="reject-btn" type="submit">
+                                ✕ Reject
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+        {% empty %}
+
+            <p class="empty">
+                No connection requests received.
+            </p>
+
+        {% endfor %}
+
+    </div>
+
+    <!-- Sent Requests -->
+    <div class="caregiver-card">
+
+        <h2>📤 Sent Connection Requests</h2>
+
+        {% for connection in sent_requests %}
+
+            <div class="request-item">
+
+                <div>
+                    <strong>{{ connection.care_recipient.username }}</strong>
+                    <p>Connection request</p>
+                    <span class="status">{{ connection.status }}</span>
+                </div>
+
+                {% if connection.status == 'Approved' %}
+
+                    <a href="{% url 'caregiver:connected_user_progress' connection.id %}"
+                       class="progress-btn">
+                        View Progress →
+                    </a>
+
+                {% endif %}
+
+            </div>
+
+        {% empty %}
+
+            <p class="empty">
+                You have not sent any connection requests.
+            </p>
+
+        {% endfor %}
+
+    </div>
+
+    <p style="text-align:center; color:#789487; font-size:13px;">
+        MindBloom AI · Every Memory Matters
+    </p>
+
+</div>
+
+{% endblock %}

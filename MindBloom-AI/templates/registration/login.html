@@ -1,0 +1,308 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login | MindBloom AI</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #e8f8ef, #f3fbf6, #e2f5ec);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 25px;
+        }
+
+        .login-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            max-width: 1000px;
+            width: 100%;
+            min-height: 600px;
+            background: white;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(46, 112, 83, 0.12);
+        }
+
+        .welcome-panel {
+            background: linear-gradient(145deg, #bcebd5, #86d5b2, #62bd96);
+            color: #245c49;
+            padding: 55px 45px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .brand {
+            font-size: 23px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            margin-bottom: 65px;
+            color: #245c49;
+        }
+
+        .brand span {
+            color: #ffffff;
+        }
+
+        .welcome-icon {
+            font-size: 75px;
+            margin-bottom: 25px;
+        }
+
+        .welcome-panel h1 {
+            font-size: 34px;
+            line-height: 1.3;
+            margin-bottom: 18px;
+            color: #245c49;
+        }
+
+        .welcome-panel p {
+            color: #386e59;
+            line-height: 1.8;
+            font-size: 14px;
+        }
+
+        .welcome-footer {
+            margin-top: 55px;
+            font-size: 12px;
+            color: #386e59;
+        }
+
+        .form-panel {
+            padding: 65px 55px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .form-panel h2 {
+            font-size: 29px;
+            color: #285b49;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #829b90;
+            font-size: 14px;
+            margin-bottom: 35px;
+            line-height: 1.6;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #426b5b;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 9px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #d8eae0;
+            border-radius: 11px;
+            font-size: 14px;
+            outline: none;
+            transition: 0.2s;
+            background: #fbfefc;
+            color: #315b50;
+            font-family: inherit;
+        }
+
+        .form-group input:focus {
+            border-color: #62b995;
+            box-shadow: 0 0 0 3px rgba(98, 185, 149, 0.15);
+        }
+
+        .login-button {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 11px;
+            background: linear-gradient(135deg, #48a982, #70c6a1);
+            color: white;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 8px;
+            transition: 0.2s;
+        }
+
+        .login-button:hover {
+            transform: translateY(-2px);
+            background: #328b69;
+            box-shadow: 0 8px 20px rgba(72, 169, 130, 0.22);
+        }
+
+        .register-link {
+            text-align: center;
+            margin-top: 25px;
+            color: #829b90;
+            font-size: 13px;
+        }
+
+        .register-link a {
+            color: #328b69;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .register-link a:hover {
+            color: #216b53;
+            text-decoration: underline;
+        }
+
+        .error-message {
+            color: #b42318;
+            background: #fff0ef;
+            border: 1px solid #f8d5d1;
+            padding: 12px;
+            border-radius: 9px;
+            margin-bottom: 18px;
+            font-size: 13px;
+        }
+
+        @media(max-width: 750px) {
+            .login-container {
+                grid-template-columns: 1fr;
+            }
+
+            .welcome-panel {
+                padding: 35px;
+            }
+
+            .brand {
+                margin-bottom: 30px;
+            }
+
+            .welcome-panel h1 {
+                font-size: 27px;
+            }
+
+            .welcome-footer {
+                margin-top: 25px;
+            }
+
+            .form-panel {
+                padding: 40px 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="login-container">
+
+    <section class="welcome-panel">
+
+        <div class="brand">
+            MindBloom <span>AI</span>
+        </div>
+
+        <div class="welcome-icon">🧠</div>
+
+        <h1>Welcome to Your Cognitive Wellness Journey</h1>
+
+        <p>
+            Explore interactive cognitive games, monitor your
+            performance and discover personalized recommendations
+            through your MindBloom AI platform.
+        </p>
+
+        <div class="welcome-footer">
+            AI-Based Cognitive Gaming and Memory Assistance Platform
+            <br><br>
+            Every Memory Matters 💚
+        </div>
+
+    </section>
+
+    <section class="form-panel">
+
+        <h2>Welcome Back!</h2>
+
+        <p class="subtitle">
+            Sign in to continue your MindBloom AI journey.
+        </p>
+
+        {% if form.errors %}
+            <div class="error-message">
+                Your username or password is incorrect. Please try again.
+            </div>
+        {% endif %}
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="error-message">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="form-group">
+                <label for="id_username">Username</label>
+                <input
+                    type="text"
+                    name="username"
+                    id="id_username"
+                    placeholder="Enter your username"
+                    autocomplete="username"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="id_password">Password</label>
+                <input
+                    type="password"
+                    name="password"
+                    id="id_password"
+                    placeholder="Enter your password"
+                    autocomplete="current-password"
+                    required
+                >
+            </div>
+
+            {% if next %}
+                <input type="hidden" name="next" value="{{ next }}">
+            {% endif %}
+
+            <button type="submit" class="login-button">
+                Sign In →
+            </button>
+        </form>
+
+        <div class="register-link">
+            Don't have an account?
+            <a href="{% url 'register' %}">Create Account</a>
+        </div>
+
+    </section>
+
+</div>
+
+</body>
+</html>
